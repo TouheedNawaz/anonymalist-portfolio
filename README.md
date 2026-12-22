@@ -25,5 +25,5 @@ pnpm dev        # http://localhost:3000
 
 ## Status
 
-🚧 In active development — scaffold next. Content placeholders are clearly
+🚧 In active development — scaffold landed (Next.js + tokens + mode system + Epoch 00 hero). Content placeholders are clearly
 labelled until real details are added.
