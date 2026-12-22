@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — Latent Space Lab (Variant A).
+ * Components must use these variables (via Tailwind utilities like
+ * bg-bg / text-ink / text-accent), never hard-coded mode colours.
+ * The mode flip is just a variable swap on [data-mode].
+ */
+
+:root,
+[data-mode="generator"] {
+  --bg: #10110e;
+  --surface: #171812;
+  --ink: #f2efe6;
+  --muted: #a8a496;
+  --accent: #c8f169; /* signal lime */
+  --accent-ink: #10110e;
+  --line: rgb(242 239 230 / 0.14);
+  --grid-line: rgb(242 239 230 / 0.055);
+  color-scheme: dark;
+}
+
+[data-mode="discriminator"] {
+  --bg: #f2efe6; /* paper */
+  --surface: #eae5d6;
+  --ink: #10110e;
+  --muted: #5c594e;
+  --accent: #ff5a26; /* burnt orange */
+  --accent-ink: #10110e;
+  --line: rgb(16 17 14 / 0.18);
+  --grid-line: rgb(16 17 14 / 0.07);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  /* Fluid type scale — no fixed pixel headlines. */
+  --text-hero: clamp(2.75rem, 1.6rem + 5.5vw, 6.5rem);
+  --text-h2: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-label: 0.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  /* Smooth the mode flip; disabled under reduced-motion below. */
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+
+/* Graph-paper lab background, full-bleed. */
+.bg-graph-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
