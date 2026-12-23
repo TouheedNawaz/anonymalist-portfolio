@@ -7,28 +7,30 @@ import type { ClarityResult, TrainingControls as Controls } from "@/lib/clarity"
  * panel (prototype layout): label + explanation left, slider middle,
  * value right. Illustrative model — see lib/clarity.ts. Native range
  * inputs keep keyboard/screen-reader support for free.
+ * Compact rows + one-line hints so panel + all controls fit a
+ * single desktop viewport without cropping.
  */
 
 const SLIDERS: { key: keyof Controls; label: string; hint: string }[] = [
   {
     key: "gradientFlow",
     label: "Gradient flow",
-    hint: "How strongly the Discriminator's feedback reaches the Generator. Low = vanishing gradients.",
+    hint: "Discriminator feedback — low = vanishing.",
   },
   {
     key: "learningRate",
     label: "Learning rate",
-    hint: "Step size. Too low undertrains; too high destabilises. Sweet spot ≈ 0.65.",
+    hint: "Sweet spot ≈ 0.65; high destabilises.",
   },
   {
     key: "latentDimension",
     label: "Latent dimension (z)",
-    hint: "Size of the noise vector. Low = blurry & simple, high = detailed samples.",
+    hint: "Noise vector size — high = more detail.",
   },
   {
     key: "temperature",
     label: "Sampling temperature",
-    hint: "Randomness at generation. Low = clean and repetitive, high = diverse and noisy.",
+    hint: "Randomness — low clean, high diverse.",
   },
 ];
 
@@ -44,11 +46,11 @@ export default function TrainingControls({
   status: ClarityResult["status"];
 }) {
   return (
-    <div className="border border-line bg-surface/60 p-4 sm:p-5">
+    <div className="border border-line bg-surface/60 p-3.5 sm:p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="font-mono text-label tracking-[0.3em] uppercase">
           Training controls
-          <span className="ml-3 tracking-normal text-muted normal-case">
+          <span className="ml-3 hidden tracking-normal text-muted normal-case 2xl:inline">
             tune the run — watch noise become samples
           </span>
         </p>
@@ -66,7 +68,7 @@ export default function TrainingControls({
         aria-valuemax={100}
         aria-valuenow={clarity}
         aria-valuetext={`${clarity} percent, ${status.toLowerCase()}`}
-        className="mt-3 h-1.5 w-full border border-line bg-bg"
+        className="mt-2 h-1.5 w-full border border-line bg-bg"
       >
         <div
           className="h-full bg-accent transition-[width] duration-150"
@@ -78,7 +80,7 @@ export default function TrainingControls({
         {SLIDERS.map(({ key, label, hint }) => (
           <div
             key={key}
-            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_3rem]"
+            className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-0.5 py-1 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_2.75rem]"
           >
             <div className="min-w-0">
               <label
@@ -87,7 +89,7 @@ export default function TrainingControls({
               >
                 {label}
               </label>
-              <p id={`hint-${key}`} className="mt-0.5 text-sm text-muted">
+              <p id={`hint-${key}`} className="text-xs leading-snug text-muted">
                 {hint}
               </p>
             </div>

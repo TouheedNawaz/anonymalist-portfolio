@@ -199,7 +199,10 @@ export default function SampleGrid({ clarity }: { clarity: number }) {
       ref={canvasRef}
       role="img"
       aria-label={`Simulated GAN samples at ${clarity}% clarity — MNIST digits and CelebA faces emerging from noise, left to right`}
-      className="h-64 w-full sm:h-80"
+      /* Fluid height: scales with viewport height on desktop so the
+         panel + controls below it fit one screen (capped on tall
+         displays, floored so tiles stay readable). */
+      className="h-52 w-full sm:h-60 lg:h-[clamp(12rem,27vh,19rem)]"
     />
   );
 }
