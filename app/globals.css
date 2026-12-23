@@ -105,3 +105,45 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Mode-gated elements (server-rendered, CSS decides — no flash). */
+.only-discriminator {
+  display: none;
+}
+[data-mode="discriminator"] .only-discriminator {
+  display: inline-block;
+}
+
+/* Lab sliders: square thumb, accent track, large touch target. */
+.lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2rem;
+  background: transparent;
+  cursor: pointer;
+}
+.lab-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--line);
+}
+.lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  border-radius: 0;
+}
+.lab-slider::-moz-range-track {
+  height: 4px;
+  background: var(--line);
+}
+.lab-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  border-radius: 0;
+}

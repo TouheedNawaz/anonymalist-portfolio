@@ -31,3 +31,6 @@ next-env.d.ts
 test-results/
 playwright-report/
 coverage/
+
+# local preview screenshots (shared in chat, never committed)
+previews/

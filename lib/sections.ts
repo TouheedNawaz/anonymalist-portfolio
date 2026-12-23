@@ -32,14 +32,14 @@ export const EPOCH_SECTIONS: EpochSection[] = [
     epoch: "01",
     label: "Identity",
     heading: "Md. Touheed Nawaz, aka AnonyMalist",
-    note: "Building next — the short version of who is behind the tag.",
+    note: "Md. Touheed Nawaz, aka AnonyMalist — developer, AI engineer, problem solver.",
   },
   {
     id: "experiments",
     epoch: "02",
     label: "Experiments",
     heading: "Experiments",
-    note: "Building next — Creative, Real-World Systems and Small Projects, with case studies.",
+    note: "Creative, Real-World Systems and Small Projects — sampled and verified.",
     inNav: true,
   },
   {
