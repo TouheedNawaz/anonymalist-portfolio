@@ -55,6 +55,12 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps land below the sticky header, not under it. */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  overflow-x: clip;
 }
 
 body {
