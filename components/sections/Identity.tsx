@@ -15,7 +15,7 @@ export default function Identity() {
     ],
     [
       "Research",
-      "Co-author — “Generation and Detection of GAN Generated Images using ML and DL” (Springer-indexed conference, 2025)",
+      "Co-author — “Detection of GAN-Generated Images Using Machine Learning and Deep Learning: A Comprehensive Survey” (Springer-indexed conference, 2025)",
     ],
     [
       "Final year",
@@ -24,14 +24,6 @@ export default function Identity() {
     [
       "Beyond code",
       "Internal college hackathon · technical content contributor · Tech-Fest event coordinator · mentor for OOP, DSA and Maths",
-    ],
-    [
-      "Also makes",
-      <>
-        Vertical animated shorts (Epoch{" "}
-        <span className="only-generator">06</span>
-        <span className="only-discriminator">05</span>)
-      </>,
     ],
   ];
 
@@ -57,8 +49,8 @@ export default function Identity() {
             </h2>
             <p className="mt-5 max-w-2xl text-body text-muted">
               A problem solver and good thinker who loves building cool things with code
-              to solve real-world problems. The generator side imagines — animated shorts,
-              experiments, play. The discriminator side verifies — research, systems,
+              to solve real-world problems. The generator side imagines — experiments,
+              play, systems. The discriminator side verifies — research, systems,
               proof. This site is both, because that is how the work actually happens.
             </p>
             <p className="mt-6 font-mono text-sm text-muted">

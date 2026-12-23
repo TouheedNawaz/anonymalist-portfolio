@@ -10,11 +10,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * /resume — clean, print-friendly rendering of Touheed's resume.
- * Facts from his CV (shared 2026-12-23); phone number deliberately
- * not published. The original PDF asset can replace/augment this
- * page later — snapshot pushes reject binaries, so the page is the
- * shippable form for now.
+ * /resume — Touheed's original resume PDF, viewed as-is in a
+ * designed container and downloadable in original form
+ * (/resume.pdf serves the exact bytes; see lib/pdf/resume-data.ts
+ * for why). A cleaned text version follows below for
+ * accessibility/SEO — it deliberately does not repeat the phone
+ * number from the PDF as HTML text.
  */
 
 const PROJECTS = [
@@ -25,10 +26,6 @@ const PROJECTS = [
   {
     title: "DCGAN Image Generation — MNIST (7th semester)",
     body: "Deep convolutional GAN trained in PyTorch for 50 epochs to generate handwritten-digit images from latent noise.",
-  },
-  {
-    title: "Animated Shorts (creative work)",
-    body: "Vertical animated shorts with flat-paint characters in lit 3D worlds, directed and rendered with code.",
   },
 ];
 
@@ -52,7 +49,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function ResumePage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 print:max-w-none print:py-0">
+    <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 print:max-w-none print:py-0">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link
           href="/#contact"
@@ -60,6 +57,54 @@ export default function ResumePage() {
         >
           ← Back to portfolio
         </Link>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="/resume.pdf?download=1"
+            download
+            className="bg-accent px-4 py-2 font-mono text-label font-bold tracking-[0.18em] text-accent-ink uppercase"
+          >
+            ↓ Download original PDF
+          </a>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="border border-line px-4 py-2 font-mono text-label tracking-[0.18em] uppercase transition-colors hover:border-accent hover:text-accent"
+          >
+            Open ↗
+          </a>
+        </div>
+      </div>
+
+      {/* Original resume, as-is, in its container */}
+      <figure className="mt-6 border border-accent/60 bg-surface shadow-[0_0_50px_-16px_var(--accent)] print:hidden">
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg px-4 py-2.5 font-mono text-label tracking-[0.18em] uppercase">
+          <span>
+            <span aria-hidden className="mr-2 text-accent">
+              ●
+            </span>
+            Md. Touheed Nawaz — resume (original PDF)
+          </span>
+          <span className="text-muted">Scroll inside to read</span>
+        </figcaption>
+        <iframe
+          src="/resume.pdf#toolbar=1&navpanes=0&view=FitH"
+          title="Md. Touheed Nawaz resume — original PDF"
+          className="h-[78dvh] w-full bg-white"
+        />
+      </figure>
+      <p className="mt-3 text-sm text-muted print:hidden">
+        On a small screen,{" "}
+        <a href="/resume.pdf" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-4">
+          open the PDF
+        </a>{" "}
+        or download it above. Text version below.
+      </p>
+
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-8 print:hidden">
+        <h2 className="font-mono text-label tracking-[0.3em] text-accent uppercase">
+          Text version
+        </h2>
         <ResumePrintButton />
       </div>
 
@@ -94,8 +139,8 @@ export default function ResumePage() {
         </p>
         <p className="mt-4 text-body">
           Problem solver and good thinker who loves building cool things with code to
-          solve real-world problems — from GANs that generate and detect images to
-          animated shorts that tell stories.
+          solve real-world problems — from GANs that generate images to systems
+          that detect them.
         </p>
       </header>
 
@@ -108,7 +153,7 @@ export default function ResumePage() {
 
       <Section title="Research">
         <p className="font-medium">
-          “Generation and Detection of GAN Generated Images using ML and DL”
+          “Detection of GAN-Generated Images Using Machine Learning and Deep Learning: A Comprehensive Survey”
         </p>
         <p className="text-sm text-muted">
           Co-author · peer-reviewed · Springer-indexed conference · 2025

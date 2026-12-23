@@ -137,7 +137,7 @@ export default function PacketDefender() {
           <p className="mt-1 text-muted">
             Lesson: security is judgement under uncertainty — block everything and users leave,
             allow everything and attackers move in. Touheed studies this side too (cybersecurity,
-            Kali Linux) — <a href="#skills" className="underline" style={{ color: "var(--game-accent)" }}>see Epoch 07</a>.
+            Kali Linux) — <a href="#skills" className="underline" style={{ color: "var(--game-accent)" }}>see Epoch 05</a>.
           </p>
           <button type="button" onClick={reset} className="mt-3 border border-line px-4 py-2 font-mono text-label tracking-[0.15em] uppercase">↺ Play again</button>
         </div>

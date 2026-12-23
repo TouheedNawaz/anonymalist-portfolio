@@ -6,7 +6,7 @@ import { useModeStore } from "@/lib/mode-store";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 08 — Contact (Epoch 07 in Discriminator).
+ * Epoch 06 — Contact (both modes).
  * Generator: coloured-ASCII portrait, clear image revealed around
  * the cursor/touch. Discriminator: clean verified ID card.
  * Real channels: GitHub, email, LinkedIn, resume (/resume).
@@ -132,9 +132,23 @@ export default function Contact() {
           note={
             discriminator
               ? "Md. Touheed Nawaz, aka AnonyMalist — developer and AI engineer. GitHub, email, LinkedIn and resume are live below; X and Instagram handles are being added."
-              : "That's Touheed in the noise — move your cursor over him and the sample resolves. Then say hello."
+              : undefined
           }
         />
+
+        {/* Speech bubble from Touheed's reference: cream bubble, tail,
+            hard accent shadow (lime in Generator, orange in
+            Discriminator), "real" in orange italic serif. */}
+        <div className="relative mt-7 ml-1 w-fit max-w-full">
+          <p className="relative rounded-2xl border-2 border-[#10110e] bg-[#f2efe6] px-4 py-3 font-display text-base font-semibold sm:px-5 sm:text-xl text-[#10110e] shadow-[7px_7px_0_0_var(--accent)]">
+            That&apos;s me — let&apos;s build something{" "}
+            <em className="font-serif font-normal text-[#ff5a26] italic">real.</em>
+          </p>
+          <span
+            aria-hidden
+            className="absolute -bottom-[9px] left-10 h-4 w-4 rotate-45 border-r-2 border-b-2 border-[#10110e] bg-[#f2efe6]"
+          />
+        </div>
 
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,26rem)_1fr]">
           {discriminator ? (

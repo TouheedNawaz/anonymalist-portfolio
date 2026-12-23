@@ -88,27 +88,7 @@ export default function Playground() {
     if (prev) requestAnimationFrame(() => cardBtnRefs.current[prev]?.focus());
   }
 
-  // Deep link / mode switch landing on #playground in Discriminator:
-  // the section does not exist there, so move to Research (the next
-  // epoch) and fix the hash instead of leaving a dead anchor / gap.
-  useEffect(() => {
-    if (!discriminator) return;
-    const redirect = () => {
-      if (window.location.hash !== "#playground") return;
-      const url = new URL(window.location.href);
-      url.hash = "research";
-      window.history.replaceState(null, "", url);
-      document
-        .getElementById("research")
-        ?.scrollIntoView({ behavior: "auto", block: "start" });
-    };
-    redirect();
-    // Also catch same-document hash changes (pasted/clicked #playground
-    // link while already in Discriminator - no reload, no mode change).
-    window.addEventListener("hashchange", redirect);
-    return () => window.removeEventListener("hashchange", redirect);
-  }, [discriminator]);
-
+  // #playground in Discriminator redirects via HashRedirects.
   if (discriminator) return null;
 
   return (

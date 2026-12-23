@@ -184,7 +184,7 @@ export default function ScaleOrCrash() {
               <p className="mt-1 text-muted">
                 Lesson: scaling is bottleneck-whack-a-mole under a budget — every component fixes one
                 constraint and reveals the next. That&apos;s the system design Touheed practises —{" "}
-                <a href="#skills" className="underline" style={{ color: "var(--game-accent)" }}>see Epoch 07</a>.
+                <a href="#skills" className="underline" style={{ color: "var(--game-accent)" }}>see Epoch 05</a>.
               </p>
               <button type="button" onClick={reset} className="mt-3 border border-line px-4 py-2 font-mono text-label tracking-[0.15em] uppercase">↺ Play again</button>
             </div>
