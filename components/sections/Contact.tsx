@@ -6,7 +6,7 @@ import { useModeStore } from "@/lib/mode-store";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 08 — Contact.
+ * Epoch 08 — Contact (Epoch 07 in Discriminator).
  * Generator: coloured-ASCII portrait, clear image revealed around
  * the cursor/touch. Discriminator: clean verified ID card.
  * Real channels: GitHub, email, LinkedIn, resume (/resume).
@@ -114,7 +114,7 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="contact-heading"
-          epoch="08"
+          sectionId="contact"
           label="Contact"
           heading={
             discriminator ? (

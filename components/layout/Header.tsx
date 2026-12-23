@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import ModeToggle from "@/components/mode/ModeToggle";
-import { NAV_SECTIONS } from "@/lib/sections";
+import { navSectionsForMode } from "@/lib/sections";
+import { useModeStore } from "@/lib/mode-store";
 import { usePaletteStore } from "@/lib/palette-store";
 
 /**
@@ -13,6 +14,10 @@ import { usePaletteStore } from "@/lib/palette-store";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const openPalette = usePaletteStore((s) => s.setOpen);
+  const mode = useModeStore((s) => s.mode);
+  const hydrated = useModeStore((s) => s.hydrated);
+  // Discriminator has no Playground and renumbers the rest (00-07).
+  const navSections = navSectionsForMode(hydrated ? mode : "generator");
 
   // Close the mobile menu on Escape and when the viewport grows to desktop.
   useEffect(() => {
@@ -50,11 +55,11 @@ export default function Header() {
 
         {/* Desktop epoch nav */}
         <nav aria-label="Epochs" className="hidden items-center gap-1 xl:flex">
-          {NAV_SECTIONS.map((section) => (
+          {navSections.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="px-3 py-2 font-mono text-label tracking-widest text-muted uppercase transition-colors hover:text-accent"
+              className={`px-3 py-2 font-mono text-label tracking-widest text-muted uppercase transition-colors hover:text-accent ${section.generatorOnly ? "only-generator" : ""}`}
             >
               <span className="mr-1 text-accent/70">{section.epoch}</span>
               {section.label}
@@ -109,8 +114,11 @@ export default function Header() {
             className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6"
           >
             <ul className="flex flex-col">
-              {NAV_SECTIONS.map((section) => (
-                <li key={section.id}>
+              {navSections.map((section) => (
+                <li
+                  key={section.id}
+                  className={section.generatorOnly ? "only-generator" : undefined}
+                >
                   <a
                     href={`#${section.id}`}
                     onClick={() => setMenuOpen(false)}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EPOCH_SECTIONS } from "@/lib/sections";
+import { sectionsForMode } from "@/lib/sections";
+import { useModeStore } from "@/lib/mode-store";
 
 /**
  * Reading progress for the training run:
@@ -13,6 +14,10 @@ import { EPOCH_SECTIONS } from "@/lib/sections";
 export default function EpochProgress() {
   const barRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>("hero");
+  const mode = useModeStore((s) => s.mode);
+  const hydrated = useModeStore((s) => s.hydrated);
+  // Discriminator: no Playground on the rail, epochs renumber 00-07.
+  const sections = sectionsForMode(hydrated ? mode : "generator");
 
   // Scroll progress bar. Direct DOM transform via rAF — no re-renders.
   useEffect(() => {
@@ -49,12 +54,14 @@ export default function EpochProgress() {
       // A section counts as "current" when it crosses the viewport centre.
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    for (const section of EPOCH_SECTIONS) {
+    for (const section of sections) {
       const el = document.getElementById(section.id);
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+    // Re-observe when the mode (and therefore the section list) changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated, mode]);
 
   return (
     <>
@@ -73,10 +80,13 @@ export default function EpochProgress() {
         className="fixed top-1/2 right-5 z-30 hidden -translate-y-1/2 xl:block"
       >
         <ul className="flex flex-col gap-1">
-          {EPOCH_SECTIONS.map((section) => {
+          {sections.map((section) => {
             const active = section.id === activeId;
             return (
-              <li key={section.id}>
+              <li
+                key={section.id}
+                className={section.generatorOnly ? "only-generator" : undefined}
+              >
                 <a
                   href={`#${section.id}`}
                   aria-current={active ? "true" : undefined}

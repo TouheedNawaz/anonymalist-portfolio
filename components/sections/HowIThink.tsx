@@ -1,7 +1,7 @@
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 05 — How I Think.
+ * Epoch 05 — How I Think (Epoch 04 in Discriminator).
  * Touheed's own framing: problem solver, good thinker, builds cool
  * things with code to solve real-world problems. The generator /
  * discriminator loop as a working method. No invented metrics.
@@ -41,7 +41,7 @@ export default function HowIThink() {
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="thinking-heading"
-          epoch="05"
+          sectionId="thinking"
           label="How I Think"
           heading={
             <>

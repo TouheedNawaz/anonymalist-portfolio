@@ -1,17 +1,31 @@
-/** Shared Epoch section heading: mono eyebrow + display title + note. */
+"use client";
+
+import { useModeStore } from "@/lib/mode-store";
+import { epochForSection } from "@/lib/sections";
+
+/**
+ * Shared Epoch section heading: mono eyebrow + display title + note.
+ * The epoch number is mode-aware: Discriminator drops the Playground,
+ * so sections after it renumber (Research 04 → 03, Contact 08 → 07).
+ * Pass `sectionId` and the number is derived from lib/sections.ts.
+ */
 export default function SectionHeading({
-  epoch,
+  sectionId,
   label,
   heading,
   note,
   id,
 }: {
-  epoch: string;
+  sectionId: string;
   label: string;
   heading: React.ReactNode;
   note?: string;
   id: string;
 }) {
+  const mode = useModeStore((s) => s.mode);
+  const hydrated = useModeStore((s) => s.hydrated);
+  const epoch = epochForSection(sectionId, hydrated ? mode : "generator");
+
   return (
     <div>
       <p className="flex items-center gap-3 font-mono text-label tracking-[0.3em] text-accent uppercase">

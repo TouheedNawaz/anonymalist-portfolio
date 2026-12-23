@@ -5,9 +5,14 @@ import SectionHeading from "@/components/sections/SectionHeading";
 import ScaleOrCrash from "@/components/interactive/arcade/ScaleOrCrash";
 import AgentMaze from "@/components/interactive/arcade/AgentMaze";
 import PacketDefender from "@/components/interactive/arcade/PacketDefender";
+import { useModeStore } from "@/lib/mode-store";
 
 /**
- * Epoch 03 — Playground arcade.
+ * Epoch 03 — Playground arcade (Generator only).
+ * Discriminator is the recruiter proof path and has no Playground:
+ * this section unmounts entirely there and later epochs renumber.
+ * The `only-generator` class also hides it pre-hydration via the
+ * pre-paint data-mode attribute, so recruiters never see a flash.
  * Three educational games side by side; pick one and it expands
  * big inside the section. Each game has its own accent identity
  * (a little different, same lab): Scale = infra cyan blueprint,
@@ -60,6 +65,9 @@ const GAMES: {
 ];
 
 export default function Playground() {
+  const mode = useModeStore((s) => s.mode);
+  const hydrated = useModeStore((s) => s.hydrated);
+  const discriminator = hydrated && mode === "discriminator";
   const [open, setOpen] = useState<GameId | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -80,12 +88,39 @@ export default function Playground() {
     if (prev) requestAnimationFrame(() => cardBtnRefs.current[prev]?.focus());
   }
 
+  // Deep link / mode switch landing on #playground in Discriminator:
+  // the section does not exist there, so move to Research (the next
+  // epoch) and fix the hash instead of leaving a dead anchor / gap.
+  useEffect(() => {
+    if (!discriminator) return;
+    const redirect = () => {
+      if (window.location.hash !== "#playground") return;
+      const url = new URL(window.location.href);
+      url.hash = "research";
+      window.history.replaceState(null, "", url);
+      document
+        .getElementById("research")
+        ?.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    redirect();
+    // Also catch same-document hash changes (pasted/clicked #playground
+    // link while already in Discriminator - no reload, no mode change).
+    window.addEventListener("hashchange", redirect);
+    return () => window.removeEventListener("hashchange", redirect);
+  }, [discriminator]);
+
+  if (discriminator) return null;
+
   return (
-    <section id="playground" aria-labelledby="playground-heading" className="border-t border-line">
+    <section
+      id="playground"
+      aria-labelledby="playground-heading"
+      className="only-generator border-t border-line"
+    >
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="playground-heading"
-          epoch="03"
+          sectionId="playground"
           label="Playground — Arcade"
           heading={
             <>

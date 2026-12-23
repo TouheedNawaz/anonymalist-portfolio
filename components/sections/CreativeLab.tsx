@@ -1,7 +1,7 @@
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 06 — Creative Lab.
+ * Epoch 06 — Creative Lab (Epoch 05 in Discriminator).
  * Real fact: Touheed makes vertical animated shorts. Titles, posters,
  * runtimes and links are placeholders he will add gradually — the
  * cards below are labelled slots, not invented films.
@@ -49,7 +49,7 @@ export default function CreativeLab() {
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="lab-heading"
-          epoch="06"
+          sectionId="lab"
           label="Creative Lab"
           heading={
             <>

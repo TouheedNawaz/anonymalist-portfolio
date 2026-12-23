@@ -1,6 +1,7 @@
 "use client";
 
 import { useModeStore } from "@/lib/mode-store";
+import { epochForSection } from "@/lib/sections";
 
 /**
  * Footer: identity, terminal prompt, mode-aware sign-off, back-to-top.
@@ -47,7 +48,7 @@ export default function Footer() {
               : "Generator view · noise in, identity out"}
           </p>
           <a href="#contact" className="transition-colors hover:text-accent">
-            Epoch 08 · Contact →
+            Epoch {epochForSection("contact", hydrated ? mode : "generator")} · Contact →
           </a>
         </div>
       </div>

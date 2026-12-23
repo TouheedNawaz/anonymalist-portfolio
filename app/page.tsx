@@ -9,7 +9,9 @@ import TechStack from "@/components/sections/TechStack";
 import Contact from "@/components/sections/Contact";
 
 /**
- * Home: the full training run, Epoch 00 → 08.
+ * Home: the full training run. Generator: Epoch 00 → 08 with the
+ * Playground arcade; Discriminator: Epoch 00 → 07, no Playground
+ * (Playground unmounts itself there; numbering in lib/sections.ts).
  * One source of truth (content/), two presentations
  * (Generator ⇄ Discriminator). Placeholders stay labelled
  * until Touheed adds his real info gradually.
