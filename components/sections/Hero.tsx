@@ -145,11 +145,20 @@ function DiscriminatorHero() {
   const creative = PROJECTS.filter((p) => p.category === "creative").length;
 
   const proof: [string, string, string][] = [
-    ["Research", "Co-author, published paper — details in Epoch 04", "#research"],
+    [
+      "Research",
+      "Co-author, peer-reviewed paper — Springer-indexed conference, 2025 (Epoch 04)",
+      "#research",
+    ],
     [
       "Real-world systems",
-      `${realWorld} GAN systems (MNIST, CelebA) — Epoch 02`,
+      `${realWorld} GAN systems — DCGAN/MNIST + SABNet face detection at 99.94% accuracy (Epoch 02)`,
       "#experiments",
+    ],
+    [
+      "Education",
+      "B.Tech IT, Bengal Institute of Technology Kolkata · CGPA 7.5 · 2022–2026",
+      "#identity",
     ],
     ["Creative", `${creative} animated-shorts practice — Epoch 06`, "#lab"],
     ["Contact", "Epoch 08 — reach Touheed directly", "#contact"],

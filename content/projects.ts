@@ -59,40 +59,48 @@ const PLACEHOLDER = {
 const rawProjects: Project[] = [
   {
     slug: "gan-mnist",
-    title: "GAN Image Generation — MNIST",
+    title: "DCGAN Image Generation — MNIST",
     category: "real-world",
     status: "shipped",
     context: "Final year · 7th semester",
     oneLiner:
-      "A generative adversarial network trained to generate handwritten-digit images from noise.",
+      "A deep convolutional GAN trained for 50 epochs to generate handwritten-digit images from noise.",
     problem:
       "Can a model learn the distribution of handwritten digits well enough to " +
       "generate new, convincing samples from pure noise?",
     approach:
-      "Trained a generator against a discriminator on the MNIST dataset — the " +
-      "generator learns to turn latent noise into digit images while the " +
-      "discriminator learns to tell generated digits from real ones.",
-    result: undefined,
+      "Trained a DCGAN in PyTorch for 50 epochs on MNIST — the generator " +
+      "learns to turn latent noise into digit images while the discriminator " +
+      "learns to tell generated digits from real ones.",
+    architecture: ["DCGAN", "Generator ⇄ Discriminator", "50 training epochs"],
+    contribution:
+      "Built and trained the DCGAN in PyTorch (7th-semester final-year work).",
+    result: "Trained for 50 epochs in PyTorch.",
     featured: true,
-    ...PLACEHOLDER,
+    links: {},
     stack: ["PyTorch"],
   },
   {
-    slug: "gan-celeba",
-    title: "GAN Image Generation — CelebA",
+    slug: "sabnet-gan-face-detection",
+    title: "SABNet — GAN-Generated Face Detection",
     category: "real-world",
     status: "shipped",
-    context: "Final year · 8th semester",
-    oneLiner: "Scaling the GAN work up from digits to faces with the CelebA dataset.",
+    context: "Final-year project · 8th semester",
+    oneLiner:
+      "A PyTorch detector for GAN-generated faces — 99.94% test accuracy on 20,000 unseen images.",
     problem:
-      "Digits are forgiving; faces are not. Can the same adversarial approach " +
-      "generate recognisable face images from latent noise?",
+      "GAN-generated faces are increasingly hard to tell from real ones. Can a " +
+      "detector reliably catch synthetic faces without flagging real people?",
     approach:
-      "Applied GAN image generation to the CelebA face dataset in the final " +
-      "semester, building on the MNIST work from the semester before.",
-    result: undefined,
+      "Built SABNet in PyTorch to detect GAN-generated faces and evaluated it " +
+      "on 20,000 unseen images, building on the earlier MNIST DCGAN work.",
+    architecture: ["SABNet detector", "PyTorch", "20,000-image unseen test set"],
+    contribution:
+      "Built and evaluated SABNet, the final-year GAN-generated face-detection project.",
+    result:
+      "99.94% test accuracy · 0.9994 F1 · 1.000 ROC-AUC on 20,000 unseen images — 12 errors total (4 missed fakes, 8 false alarms).",
     featured: true,
-    ...PLACEHOLDER,
+    links: {},
     stack: ["PyTorch"],
   },
   {

@@ -5,24 +5,23 @@ import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
  * Epoch 04 — Research.
- * Real fact: Touheed is co-author on a published paper. Everything
- * else (title, venue, year, abstract, contribution, citation) is a
- * clearly labelled placeholder until he supplies it — he will add
- * his info gradually.
+ * Real facts from Touheed's resume: title, peer-reviewed status,
+ * Springer-indexed conference, 2025, co-author. Abstract, exact
+ * contribution and link remain labelled placeholders.
  */
 
-const PLACEHOLDER_BIBTEX = `@article{placeholder,
-  title   = {Placeholder — paper title to be added},
-  author  = {Md. Touheed Nawaz and co-authors (placeholder)},
-  journal = {Placeholder — venue to be added},
-  year    = {Placeholder}
+const BIBTEX = `@inproceedings{nawaz2025gan,
+  title     = {Generation and Detection of GAN Generated Images using ML and DL},
+  author    = {Md. Touheed Nawaz and co-authors (placeholder — full author list to be added)},
+  booktitle = {Springer-indexed conference (placeholder — exact venue to be added)},
+  year      = {2025}
 }`;
 
 const ROWS: [string, string, boolean][] = [
   ["Role", "Co-author", false],
-  ["Status", "Published", false],
-  ["Title", "Placeholder — Touheed to add the paper title", true],
-  ["Venue · Year", "Placeholder — venue and year to be added", true],
+  ["Status", "Published · peer-reviewed", false],
+  ["Title", "Generation and Detection of GAN Generated Images using ML and DL", false],
+  ["Venue · Year", "Springer-indexed conference · 2025", false],
   ["Abstract", "Placeholder — abstract to be added", true],
   ["His contribution", "Placeholder — contribution to be added", true],
   ["Link / DOI", "Placeholder — link to be added", true],
@@ -33,10 +32,10 @@ export default function Research() {
 
   async function copyCitation() {
     try {
-      await navigator.clipboard.writeText(PLACEHOLDER_BIBTEX);
+      await navigator.clipboard.writeText(BIBTEX);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = PLACEHOLDER_BIBTEX;
+      ta.value = BIBTEX;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
@@ -47,7 +46,11 @@ export default function Research() {
   }
 
   return (
-    <section id="research" aria-labelledby="research-heading" className="border-t border-line">
+    <section
+      id="research"
+      aria-labelledby="research-heading"
+      className="border-t border-line"
+    >
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="research-heading"
@@ -59,7 +62,7 @@ export default function Research() {
               <em className="font-serif font-normal text-accent italic">verified.</em>
             </>
           }
-          note="Co-author on a published research paper. The details below marked placeholder are being added gradually — nothing here is invented."
+          note="Co-author on a peer-reviewed paper at a Springer-indexed conference (2025). Abstract, contribution and link are still being added — marked placeholder, never invented."
         />
 
         <div className="relative mt-8 border border-line bg-surface/60">
@@ -97,7 +100,7 @@ export default function Research() {
               {copied ? "Copied ✓" : "Copy BibTeX citation"}
             </button>
             <span className="text-sm text-muted">
-              Citation is a placeholder until the paper details are added.
+              Title and year are real; full author list and exact venue still to be added.
             </span>
           </div>
         </div>

@@ -150,3 +150,15 @@ body {
   border: 2px solid var(--bg);
   border-radius: 0;
 }
+
+/* Print: resume route prints clean — no site chrome. */
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #10110e;
+  }
+}
