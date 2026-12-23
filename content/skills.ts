@@ -43,7 +43,7 @@ const rawCategories: SkillCategory[] = [
     skills: [
       {
         name: "PyTorch",
-        receipt: "Final-year GANs — MNIST + CelebA (Epoch 02)",
+        receipt: "DCGAN on MNIST + SABNet face detection (Epoch 02)",
         receiptHref: "#experiments",
       },
       { name: "TensorFlow" },
@@ -68,12 +68,19 @@ const rawCategories: SkillCategory[] = [
       },
       { name: "Postman" },
       { name: "VS Code" },
+      { name: "DevOps concepts" },
+      { name: "Shell scripting" },
+      { name: "Windows / Linux" },
     ],
   },
   {
     label: "Security",
     labLabel: "Adversarial thinking",
-    skills: [{ name: "Cybersecurity" }],
+    skills: [
+      { name: "Cybersecurity" },
+      { name: "Networking fundamentals" },
+      { name: "Kali Linux" },
+    ],
   },
   {
     label: "Design & Creative",
@@ -82,5 +89,6 @@ const rawCategories: SkillCategory[] = [
   },
 ];
 
-export const SKILL_CATEGORIES: SkillCategory[] =
-  z.array(categorySchema).parse(rawCategories);
+export const SKILL_CATEGORIES: SkillCategory[] = z
+  .array(categorySchema)
+  .parse(rawCategories);

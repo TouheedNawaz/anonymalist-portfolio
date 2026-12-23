@@ -9,8 +9,22 @@ export default function Identity() {
     ["Name", "Md. Touheed Nawaz"],
     ["Tag", "AnonyMalist — used everywhere"],
     ["Role", "Developer + AI engineer"],
-    ["Research", "Co-author on a published paper (Epoch 04)"],
-    ["Final year", "GAN image generation — MNIST, then CelebA"],
+    [
+      "Education",
+      "B.Tech Information Technology — Bengal Institute of Technology, Kolkata · CGPA 7.5 · 2022–2026",
+    ],
+    [
+      "Research",
+      "Co-author — “Generation and Detection of GAN Generated Images using ML and DL” (Springer-indexed conference, 2025)",
+    ],
+    [
+      "Final year",
+      "DCGAN on MNIST (50 epochs), then SABNet GAN-generated face detection — 99.94% test accuracy",
+    ],
+    [
+      "Beyond code",
+      "Internal college hackathon · technical content contributor · Tech-Fest event coordinator · mentor for OOP, DSA and Maths",
+    ],
     ["Also makes", "Vertical animated shorts (Epoch 06)"],
   ];
 
