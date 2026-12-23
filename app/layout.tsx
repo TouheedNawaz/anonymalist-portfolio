@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google";
-import ModeToggle from "@/components/mode/ModeToggle";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import EpochProgress from "@/components/layout/EpochProgress";
+import CommandPalette from "@/components/interactive/CommandPalette";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -77,30 +80,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: modeInitScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-ink">
-        <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-7xl items-start justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
-            <div className="pt-1">
-              <p className="font-display text-base leading-tight font-semibold tracking-tight sm:text-lg">
-                Md. Touheed Nawaz
-              </p>
-              <p className="font-mono text-label tracking-[0.2em] text-muted uppercase">
-                aka <span className="text-accent">AnonyMalist</span>
-              </p>
-            </div>
-            <ModeToggle />
-          </div>
-        </header>
+        {/* Skip link: first tab stop, visible on focus. */}
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[70] focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-semibold focus:text-accent-ink"
+        >
+          Skip to content
+        </a>
 
-        <main className="flex-1">{children}</main>
+        <EpochProgress />
+        <Header />
 
-        <footer className="border-t border-line">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 font-mono text-label tracking-widest text-muted uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
-            <p>
-              Md. Touheed Nawaz · <span className="text-accent">AnonyMalist</span>
-            </p>
-            <p>Latent Space Lab — scaffold build</p>
-          </div>
-        </footer>
+        <main id="content" className="flex-1">
+          {children}
+        </main>
+
+        <Footer />
+        <CommandPalette />
       </body>
     </html>
   );
