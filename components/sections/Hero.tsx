@@ -13,12 +13,13 @@ import { useModeStore } from "@/lib/mode-store";
 import { PROJECTS } from "@/content/projects";
 
 /**
- * Epoch 00 — Hero.
- * Generator: headline + live training controls driving the sample grid.
- * Discriminator: proof-first panel from the same data (projects count,
- * paper status, anchors) with the REAL stamp motif.
- * Before hydration both variants are CSS-gated by [data-mode] so the
- * pre-paint theme never flashes the wrong hero.
+ * Epoch 00 — Hero, matched to the agreed Variant A prototype.
+ * Generator: headline + buttons + orange glowy recruiter box on the
+ * left; simulated MNIST/CelebA sample panel with the training
+ * controls directly below it on the right.
+ * Discriminator: proof-first panel from the same data.
+ * (Prototype labelled the hero "Epoch 01"; production numbering keeps
+ * hero = 00, identity = 01 — flagged in the PR for Touheed.)
  */
 export default function Hero() {
   const mode = useModeStore((s) => s.mode);
@@ -31,48 +32,96 @@ export default function Hero() {
   return (
     <section id="hero" className="bg-graph-grid">
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-        <p className="font-mono text-label tracking-[0.3em] text-muted uppercase">
-          Epoch 00 · Latent Space Lab
-        </p>
-        <p className="mt-4 font-mono text-sm text-muted">
-          <span className="text-accent">anonymalist@latent-space</span>:~$ whoami
-        </p>
-
         {showDiscriminator ? (
-          <DiscriminatorHero />
-        ) : (
           <>
-            <div className="mt-6 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
-              <div>
-                <h1 className="font-display text-hero leading-[0.95] font-semibold tracking-tight">
-                  I <em className="font-serif font-normal italic">imagine</em> in noise,
-                  <br />
-                  then prove it&apos;s{" "}
-                  <em className="font-serif font-normal italic">real</em>.
-                </h1>
-                <p className="mt-6 max-w-2xl text-body text-muted">
-                  Md. Touheed Nawaz — developer &amp; AI engineer, problem solver, and
-                  co-author on a published research paper. Final-year GAN image generation
-                  for MNIST and CelebA, real-world systems, and animated shorts. This
-                  portfolio is the training run — try the controls.
-                </p>
-                <div className="mt-8">
-                  <RecruiterCTA />
-                </div>
+            <p className="font-mono text-label tracking-[0.3em] text-muted uppercase">
+              Epoch 00 · Latent Space Lab
+            </p>
+            <p className="mt-4 font-mono text-sm text-muted">
+              <span className="text-accent">anonymalist@latent-space</span>:~$ whoami
+            </p>
+            <DiscriminatorHero />
+          </>
+        ) : (
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+            {/* Left: identity + actions */}
+            <div>
+              <p className="flex items-center gap-3 font-mono text-label tracking-[0.3em] text-accent uppercase">
+                <span aria-hidden className="inline-block h-px w-8 bg-accent" />
+                Latent Space Lab — Epoch 00 · aka AnonyMalist
+              </p>
+
+              <h1 className="mt-6 font-display text-[clamp(2.6rem,4.4vw,4.4rem)] leading-[1.02] font-semibold tracking-tight">
+                I teach machines
+                <br />
+                to <em className="font-serif font-normal text-accent italic">imagine.</em>
+                <br />
+                I build systems
+                <br />
+                that solve.
+              </h1>
+
+              <p className="mt-7 text-body font-semibold">
+                Md. Touheed Nawaz — aka AnonyMalist · Developer · AI Engineer · Published
+                co-author
+              </p>
+              <p className="mt-3 max-w-xl text-body text-muted">
+                A problem solver and good thinker who loves building cool things with code
+                to solve real-world problems — from GANs that generate images to animated
+                shorts that tell stories.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="#experiments"
+                  className="inline-flex min-h-12 items-center bg-accent px-6 py-3 font-mono text-sm font-semibold tracking-widest text-accent-ink uppercase transition-transform hover:-translate-y-0.5"
+                >
+                  Explore experiments →
+                </a>
+                <a
+                  href="#research"
+                  className="inline-flex min-h-12 items-center border border-ink/40 px-6 py-3 font-mono text-sm tracking-widest uppercase transition-colors hover:border-accent hover:text-accent"
+                >
+                  Read the paper
+                </a>
               </div>
 
-              <figure className="border border-line bg-bg/70 p-4">
-                <SampleGrid clarity={clarity} />
-                <figcaption className="mt-3 flex flex-wrap justify-between gap-2 font-mono text-label tracking-widest text-muted uppercase">
-                  <span>Fig. 00 — generated samples</span>
-                  <span>
-                    z → <span className="text-accent">AnonyMalist</span>
-                  </span>
-                </figcaption>
-              </figure>
+              <div className="mt-8 max-w-xl">
+                <RecruiterCTA />
+              </div>
+
+              <p className="mt-8 max-w-xl border border-dashed border-line px-4 py-3 font-mono text-sm text-muted">
+                <span className="text-accent">anonymalist@latent-space:~$</span>{" "}
+                <span className="text-ink">/anonymalist</span>
+                <span className="mt-1 block text-xs">
+                  AnonyMalist — the same tag everywhere. Press{" "}
+                  <span className="text-accent">/</span> for commands.
+                </span>
+              </p>
             </div>
 
-            <div className="mt-10">
+            {/* Right: sample panel + controls directly below */}
+            <div className="flex flex-col gap-4">
+              <figure className="border border-line bg-surface/60">
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5 font-mono text-label tracking-[0.2em] uppercase">
+                  <span>
+                    <span aria-hidden className="mr-2 text-accent">
+                      ●
+                    </span>
+                    Simulated sample — prototype
+                  </span>
+                  <span className="text-muted normal-case">z ~ N(0, I)</span>
+                </figcaption>
+                <SampleGrid clarity={clarity} />
+                <div className="flex items-center justify-between border-t border-line px-4 py-2.5 font-mono text-label tracking-[0.25em] uppercase">
+                  <span className="text-muted">Noise</span>
+                  <span aria-hidden className="text-muted">
+                    →
+                  </span>
+                  <span className="text-accent">Samples</span>
+                </div>
+              </figure>
+
               <TrainingControls
                 controls={controls}
                 onChange={setControls}
@@ -80,7 +129,7 @@ export default function Hero() {
                 status={status}
               />
             </div>
-          </>
+          </div>
         )}
       </div>
     </section>

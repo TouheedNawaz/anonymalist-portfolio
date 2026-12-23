@@ -4,7 +4,8 @@ import { useModeStore } from "@/lib/mode-store";
 
 /**
  * Mode-aware call to action in the hero.
- * Generator → push recruiters into the proof view.
+ * Generator → the orange glowy recruiter box from the prototype:
+ * push recruiters into the proof view.
  * Discriminator → invite them back to the creative version.
  */
 export default function RecruiterCTA() {
@@ -14,7 +15,7 @@ export default function RecruiterCTA() {
 
   if (!hydrated) {
     // Reserve space to avoid layout shift before hydration.
-    return <div aria-hidden className="h-12" />;
+    return <div aria-hidden className="h-24" />;
   }
 
   if (mode === "discriminator") {
@@ -33,9 +34,23 @@ export default function RecruiterCTA() {
     <button
       type="button"
       onClick={() => setMode("discriminator")}
-      className="inline-flex min-h-12 items-center bg-accent px-5 py-3 font-mono text-sm font-semibold tracking-wide text-accent-ink uppercase transition-transform hover:-translate-y-0.5"
+      className="group block w-full border border-recruiter bg-recruiter/10 px-5 py-4 text-left shadow-[0_0_24px_rgb(255_90_38/0.35)] transition-shadow hover:shadow-[0_0_36px_rgb(255_90_38/0.55)]"
     >
-      Recruiter? Verify me in 60 seconds → Switch to Discriminator
+      <span className="flex items-center justify-between gap-4">
+        <span className="font-display text-lg font-semibold tracking-tight sm:text-xl">
+          Recruiter? Verify me in{" "}
+          <em className="font-serif font-normal text-recruiter italic">60 seconds</em>
+        </span>
+        <span
+          aria-hidden
+          className="text-recruiter transition-transform group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </span>
+      <span className="mt-1 block font-mono text-label tracking-[0.2em] text-muted uppercase">
+        Switch to Discriminator — evidence, audited ↑
+      </span>
     </button>
   );
 }
