@@ -31,7 +31,10 @@ export default function Hero() {
 
   return (
     <section id="hero" className="bg-graph-grid">
-      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+      {/* Compact top padding + extra bottom room so the sample panel,
+          all four controls and the floating recruiter pill fit one
+          desktop viewport without cropping (Touheed's follow-up). */}
+      <div className="mx-auto w-full max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 lg:px-10 lg:pt-10 lg:pb-14">
         {showDiscriminator ? (
           <>
             <p className="font-mono text-label tracking-[0.3em] text-muted uppercase">
@@ -101,9 +104,9 @@ export default function Hero() {
             </div>
 
             {/* Right: sample panel + controls directly below */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
               <figure className="border border-line bg-surface/60">
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5 font-mono text-label tracking-[0.2em] uppercase">
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2 font-mono text-label tracking-[0.2em] uppercase">
                   <span>
                     <span aria-hidden className="mr-2 text-accent">
                       ●
@@ -113,7 +116,7 @@ export default function Hero() {
                   <span className="text-muted normal-case">z ~ N(0, I)</span>
                 </figcaption>
                 <SampleGrid clarity={clarity} />
-                <div className="flex items-center justify-between border-t border-line px-4 py-2.5 font-mono text-label tracking-[0.25em] uppercase">
+                <div className="flex items-center justify-between border-t border-line px-4 py-1.5 font-mono text-label tracking-[0.25em] uppercase">
                   <span className="text-muted">Noise</span>
                   <span aria-hidden className="text-muted">
                     →
