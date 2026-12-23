@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useModeStore } from "@/lib/mode-store";
 import { usePaletteStore } from "@/lib/palette-store";
+import { epochForSection } from "@/lib/sections";
 
 /**
  * Slash-command palette — Touheed's own command language for the site.
@@ -49,41 +50,47 @@ export default function CommandPalette() {
   const listRef = useRef<HTMLUListElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
-  const commands = useMemo<Command[]>(
-    () => [
+  const commands = useMemo<Command[]>(() => {
+    const epoch = (id: string) => epochForSection(id, mode);
+    return [
       {
         name: "/projects",
-        description: "Epoch 02 — Experiments",
+        description: `Epoch ${epoch("experiments")} — Experiments`,
         keywords: "work portfolio case studies",
         run: () => scrollToId("experiments"),
       },
-      {
-        name: "/gan",
-        description: "Epoch 03 — Playground Arcade",
-        keywords: "playground arcade games scale agent packet",
-        run: () => scrollToId("playground"),
-      },
+      // Playground is Generator-only: Discriminator never offers it.
+      ...(mode === "generator"
+        ? [
+            {
+              name: "/gan",
+              description: `Epoch ${epoch("playground")} — Playground Arcade`,
+              keywords: "playground arcade games scale agent packet",
+              run: () => scrollToId("playground"),
+            },
+          ]
+        : []),
       {
         name: "/paper",
-        description: "Epoch 04 — Research paper",
+        description: `Epoch ${epoch("research")} — Research paper`,
         keywords: "research publication citation",
         run: () => scrollToId("research"),
       },
       {
         name: "/lab",
-        description: "Epoch 06 — Creative Lab",
+        description: `Epoch ${epoch("lab")} — Creative Lab`,
         keywords: "creative animated shorts video",
         run: () => scrollToId("lab"),
       },
       {
         name: "/contact",
-        description: "Epoch 08 — Contact",
+        description: `Epoch ${epoch("contact")} — Contact`,
         keywords: "email hire talk message",
         run: () => scrollToId("contact"),
       },
       {
         name: "/anonymalist",
-        description: "Epoch 01 — Identity",
+        description: `Epoch ${epoch("identity")} — Identity`,
         keywords: "whoami about touheed identity tag",
         run: () => scrollToId("identity"),
       },
@@ -101,13 +108,12 @@ export default function CommandPalette() {
       },
       {
         name: "/top",
-        description: "Back to Epoch 00 — Hero",
+        description: `Back to Epoch ${epoch("hero")} — Hero`,
         keywords: "home start hero up",
         run: () => scrollToId("hero"),
       },
-    ],
-    [setMode],
-  );
+    ];
+  }, [setMode, mode]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase().replace(/^\//, "");
@@ -235,7 +241,11 @@ export default function CommandPalette() {
               setActiveIndex(0);
             }}
             onKeyDown={onInputKeyDown}
-            placeholder="Type a command — projects, gan, paper…"
+            placeholder={
+              mode === "generator"
+                ? "Type a command — projects, gan, paper…"
+                : "Type a command — projects, paper, contact…"
+            }
             aria-label="Command"
             role="combobox"
             aria-expanded="true"
@@ -308,7 +318,8 @@ export default function CommandPalette() {
           </ul>
         ) : (
           <p className="px-4 py-6 font-mono text-sm text-muted">
-            No command matches “{query}” — try /projects, /gan, /paper.
+            No command matches “{query}” — try{" "}
+            {mode === "generator" ? "/projects, /gan, /paper" : "/projects, /paper, /contact"}.
           </p>
         )}
 

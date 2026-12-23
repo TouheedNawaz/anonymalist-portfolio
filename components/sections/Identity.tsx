@@ -5,7 +5,7 @@
  * Discriminator mode (CSS-gated in globals.css).
  */
 export default function Identity() {
-  const facts: [string, string][] = [
+  const facts: [string, React.ReactNode][] = [
     ["Name", "Md. Touheed Nawaz"],
     ["Tag", "AnonyMalist — used everywhere"],
     ["Role", "Developer + AI engineer"],
@@ -25,7 +25,14 @@ export default function Identity() {
       "Beyond code",
       "Internal college hackathon · technical content contributor · Tech-Fest event coordinator · mentor for OOP, DSA and Maths",
     ],
-    ["Also makes", "Vertical animated shorts (Epoch 06)"],
+    [
+      "Also makes",
+      <>
+        Vertical animated shorts (Epoch{" "}
+        <span className="only-generator">06</span>
+        <span className="only-discriminator">05</span>)
+      </>,
+    ],
   ];
 
   return (

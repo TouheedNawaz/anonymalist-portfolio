@@ -4,7 +4,7 @@ import { useState } from "react";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 04 — Research.
+ * Epoch 04 — Research (Epoch 03 in Discriminator, which has no Playground).
  * Real facts from Touheed's resume: title, peer-reviewed status,
  * Springer-indexed conference, 2025, co-author. Abstract, exact
  * contribution and link remain labelled placeholders.
@@ -54,7 +54,7 @@ export default function Research() {
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="research-heading"
-          epoch="04"
+          sectionId="research"
           label="Research"
           heading={
             <>

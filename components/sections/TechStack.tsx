@@ -5,7 +5,7 @@ import { useModeStore } from "@/lib/mode-store";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 07 — Tech Stack.
+ * Epoch 07 — Tech Stack (Epoch 06 in Discriminator).
  * Same data (content/skills.ts), two presentations:
  * Discriminator = grouped verified rows with receipts where real
  * proof exists; Generator = the lab's tool wall. No % bars, ever.
@@ -36,7 +36,7 @@ export default function TechStack() {
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="skills-heading"
-          epoch="07"
+          sectionId="skills"
           label="Tech Stack"
           heading={
             discriminator ? (

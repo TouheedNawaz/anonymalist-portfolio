@@ -11,6 +11,7 @@ import {
 } from "@/lib/clarity";
 import { useModeStore } from "@/lib/mode-store";
 import { PROJECTS } from "@/content/projects";
+import { epochForSection } from "@/lib/sections";
 
 /**
  * Epoch 00 — Hero, matched to the agreed Variant A prototype.
@@ -147,7 +148,7 @@ function DiscriminatorHero() {
   const proof: [string, string, string][] = [
     [
       "Research",
-      "Co-author, peer-reviewed paper — Springer-indexed conference, 2025 (Epoch 04)",
+      `Co-author, peer-reviewed paper — Springer-indexed conference, 2025 (Epoch ${epochForSection("research", "discriminator")})`,
       "#research",
     ],
     [
@@ -160,8 +161,16 @@ function DiscriminatorHero() {
       "B.Tech IT, Bengal Institute of Technology Kolkata · CGPA 7.5 · 2022–2026",
       "#identity",
     ],
-    ["Creative", `${creative} animated-shorts practice — Epoch 06`, "#lab"],
-    ["Contact", "Epoch 08 — reach Touheed directly", "#contact"],
+    [
+      "Creative",
+      `${creative} animated-shorts practice — Epoch ${epochForSection("lab", "discriminator")}`,
+      "#lab",
+    ],
+    [
+      "Contact",
+      `Epoch ${epochForSection("contact", "discriminator")} — reach Touheed directly`,
+      "#contact",
+    ],
   ];
 
   return (
