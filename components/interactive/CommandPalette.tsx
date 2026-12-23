@@ -59,8 +59,8 @@ export default function CommandPalette() {
       },
       {
         name: "/gan",
-        description: "Epoch 03 — GAN Playground",
-        keywords: "playground training mnist celeba noise",
+        description: "Epoch 03 — Playground Arcade",
+        keywords: "playground arcade games scale agent packet",
         run: () => scrollToId("playground"),
       },
       {

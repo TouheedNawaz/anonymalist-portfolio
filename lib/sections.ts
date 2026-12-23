@@ -46,8 +46,8 @@ export const EPOCH_SECTIONS: EpochSection[] = [
     id: "playground",
     epoch: "03",
     label: "Playground",
-    heading: "GAN Playground",
-    note: "Epoch slider and loss curves — noise resolving into samples (illustrative).",
+    heading: "Playground Arcade",
+    note: "Three playable games: Scale or Crash, Agent Maze, Packet Defender.",
     inNav: true,
   },
   {
