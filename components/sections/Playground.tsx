@@ -127,14 +127,19 @@ export default function Playground() {
         ) : (
           <div
             ref={panelRef}
-            className="mt-8 scroll-mt-24 border bg-surface/60 p-5 sm:p-7"
+            className="mt-8 scroll-mt-24 overflow-x-clip border bg-surface/60 p-4 sm:p-7"
             style={{ borderColor: active.accentVar, ["--game-accent" as string]: active.accentVar, ["--game-accent-ink" as string]: active.inkVar }}
           >
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={close}
-                className="border border-line px-3.5 py-2 font-mono text-label tracking-[0.15em] uppercase"
+                className="px-4 py-2.5 font-mono text-label font-bold tracking-[0.15em] uppercase transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+                style={{
+                  background: active.accentVar,
+                  color: active.inkVar,
+                  boxShadow: `0 0 22px -4px ${active.accentVar}`,
+                }}
               >
                 ← Back to arcade
               </button>
@@ -168,7 +173,7 @@ export default function Playground() {
             </h3>
             <p className="mt-2 max-w-3xl text-muted">{active.desc}</p>
 
-            <div className="mt-6">
+            <div className="mt-6 min-w-0">
               {open === "scale" ? <ScaleOrCrash /> : null}
               {open === "agent" ? <AgentMaze /> : null}
               {open === "packet" ? <PacketDefender /> : null}

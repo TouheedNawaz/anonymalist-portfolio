@@ -49,7 +49,7 @@ export default function Header() {
         </a>
 
         {/* Desktop epoch nav */}
-        <nav aria-label="Epochs" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Epochs" className="hidden items-center gap-1 xl:flex">
           {NAV_SECTIONS.map((section) => (
             <a
               key={section.id}
@@ -94,7 +94,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="flex min-h-10 min-w-10 items-center justify-center border border-line bg-surface font-mono text-sm text-ink lg:hidden"
+            className="flex min-h-10 min-w-10 items-center justify-center border border-line bg-surface font-mono text-sm text-ink xl:hidden"
           >
             <span aria-hidden>{menuOpen ? "✕" : "☰"}</span>
           </button>
@@ -103,7 +103,7 @@ export default function Header() {
 
       {/* Mobile menu panel */}
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-line bg-bg lg:hidden">
+        <div id="mobile-menu" className="border-t border-line bg-bg xl:hidden">
           <nav
             aria-label="Epochs (mobile)"
             className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6"
