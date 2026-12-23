@@ -69,6 +69,14 @@ export default function AgentMaze() {
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<null | { win: boolean; msg: string }>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const traceRef = useRef<HTMLDivElement>(null);
+
+  // Keep the trace inside its fixed-height box: auto-scroll to latest
+  // line instead of growing the page / pushing the panel down.
+  useEffect(() => {
+    const el = traceRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [trace]);
 
   const cfg = ROUNDS[round];
   const pool = [...cfg.correct, ...cfg.decoys].filter((n) => !slots.includes(n));
@@ -124,7 +132,7 @@ export default function AgentMaze() {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Agent Maze rounds">
         {ROUNDS.map((r, i) => (
           <button key={r.name} type="button" role="tab" aria-selected={round === i}
@@ -174,12 +182,17 @@ export default function AgentMaze() {
           className="border border-line px-4 py-2.5 font-mono text-label tracking-[0.15em] uppercase">↺ Reset round</button>
       </div>
 
-      {trace.length > 0 ? (
-        <div className="mt-4 border border-line bg-surface/60 p-4 font-mono text-sm" aria-live="polite" aria-label="Agent trace log">
-          {trace.map((line, i) => <p key={i} className="py-0.5">{line}</p>)}
-        </div>
-      ) : null}
+      {/* Fixed-height trace window: always rendered so running the agent
+          never grows the Epoch 03 panel or pushes controls off-screen. */}
+      <div ref={traceRef} tabIndex={0}
+        className="mt-4 h-44 overflow-y-auto overscroll-contain border border-line bg-surface/60 p-4 font-mono text-sm sm:h-48"
+        aria-live="polite" aria-label="Agent trace log">
+        {trace.length === 0 ? (
+          <p className="text-muted">▶ Trace log — wire the graph, hit Run agent, and watch it think here.</p>
+        ) : trace.map((line, i) => <p key={i} className="py-0.5 break-words">{line}</p>)}
+      </div>
 
+      <div className="min-h-32">
       {result ? (
         <div className="mt-4 border p-4" style={{ borderColor: "var(--game-accent)" }} aria-live="polite">
           <p className="font-display text-h3 font-semibold">{result.win ? `Round ${round + 1} cleared ✓` : "Agent failed"}</p>
@@ -200,6 +213,7 @@ export default function AgentMaze() {
           ) : null}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
