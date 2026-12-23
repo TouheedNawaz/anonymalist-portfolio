@@ -16,7 +16,7 @@ export default function EpochProgress() {
   const [activeId, setActiveId] = useState<string>("hero");
   const mode = useModeStore((s) => s.mode);
   const hydrated = useModeStore((s) => s.hydrated);
-  // Discriminator: no Playground on the rail, epochs renumber 00-07.
+  // Rail follows the mode: Playground (Generator) / How I Think (Discriminator).
   const sections = sectionsForMode(hydrated ? mode : "generator");
 
   // Scroll progress bar. Direct DOM transform via rAF — no re-renders.
@@ -85,7 +85,13 @@ export default function EpochProgress() {
             return (
               <li
                 key={section.id}
-                className={section.generatorOnly ? "only-generator" : undefined}
+                className={
+                section.generatorOnly
+                  ? "only-generator"
+                  : section.discriminatorOnly
+                    ? "only-discriminator"
+                    : undefined
+              }
               >
                 <a
                   href={`#${section.id}`}

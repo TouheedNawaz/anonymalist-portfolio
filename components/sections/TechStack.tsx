@@ -1,31 +1,16 @@
 "use client";
 
-import { SKILL_CATEGORIES, type Skill } from "@/content/skills";
+import { SKILL_CATEGORIES } from "@/content/skills";
 import { useModeStore } from "@/lib/mode-store";
 import SectionHeading from "@/components/sections/SectionHeading";
 
 /**
- * Epoch 07 — Tech Stack (Epoch 06 in Discriminator).
+ * Epoch 05 — Tech Stack (both modes).
  * Same data (content/skills.ts), two presentations:
- * Discriminator = grouped verified rows with receipts where real
- * proof exists; Generator = the lab's tool wall. No % bars, ever.
+ * Discriminator = grouped rows with plain-text receipts where real
+ * proof exists; Generator = the tool wall. Skills never glow and
+ * never link anywhere (Touheed's call, 2026-12-23). No % bars.
  */
-
-function Receipt({ skill }: { skill: Skill }) {
-  if (!skill.receipt) return <span className="text-muted">—</span>;
-  if (!skill.receiptHref) return <span>{skill.receipt}</span>;
-  const external = skill.receiptHref.startsWith("http");
-  return (
-    <a
-      href={skill.receiptHref}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-    >
-      {skill.receipt} {external ? "↗" : "→"}
-    </a>
-  );
-}
-
 export default function TechStack() {
   const mode = useModeStore((s) => s.mode);
   const hydrated = useModeStore((s) => s.hydrated);
@@ -53,7 +38,7 @@ export default function TechStack() {
           }
           note={
             discriminator
-              ? "Everything Touheed works with, grouped for a fast scan. Receipts link to real proof where it exists — no percentage bars, no invented levels."
+              ? "Everything Touheed works with, grouped for a fast scan. Receipts note real proof where it exists — no percentage bars, no invented levels."
               : "The machinery behind the experiments. Switch to Discriminator for the verified, receipt-backed version."
           }
         />
@@ -72,8 +57,8 @@ export default function TechStack() {
                       className="grid grid-cols-[1fr_auto] items-baseline gap-3 border-b border-line/60 py-2.5 last:border-b-0 sm:grid-cols-[14rem_1fr]"
                     >
                       <dt className="font-medium">{skill.name}</dt>
-                      <dd className="text-right text-sm sm:text-left">
-                        <Receipt skill={skill} />
+                      <dd className="text-right text-sm text-muted sm:text-left">
+                        {skill.receipt ?? "—"}
                       </dd>
                     </div>
                   ))}
@@ -91,23 +76,11 @@ export default function TechStack() {
                 <h3 className="mt-1.5 font-display text-lg font-semibold">{cat.label}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {cat.skills.map((skill) => (
-                    <li key={skill.name}>
-                      {skill.receiptHref ? (
-                        <a
-                          href={skill.receiptHref}
-                          {...(skill.receiptHref.startsWith("http")
-                            ? { target: "_blank", rel: "noreferrer" }
-                            : {})}
-                          className="inline-block border border-accent/60 px-2.5 py-1 font-mono text-sm text-accent transition-colors hover:bg-accent hover:text-accent-ink"
-                          title={skill.receipt}
-                        >
-                          {skill.name}
-                        </a>
-                      ) : (
-                        <span className="inline-block border border-line px-2.5 py-1 font-mono text-sm">
-                          {skill.name}
-                        </span>
-                      )}
+                    <li
+                      key={skill.name}
+                      className="border border-line px-2.5 py-1 font-mono text-sm"
+                    >
+                      {skill.name}
                     </li>
                   ))}
                 </ul>

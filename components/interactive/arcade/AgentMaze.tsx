@@ -208,7 +208,7 @@ export default function AgentMaze() {
             <p className="mt-2 text-muted">
               Lesson: agents are graphs, not magic — order, verification and failure paths decide
               whether they help or hallucinate. Touheed builds these with LangGraph —{" "}
-              <a href="#skills" className="underline" style={{ color: "var(--game-accent)" }}>see Epoch 07</a>.
+              <a href="#skills" className="underline" style={{ color: "var(--game-accent)" }}>see Epoch 05</a>.
             </p>
           ) : null}
         </div>

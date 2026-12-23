@@ -5,8 +5,8 @@ import { epochForSection } from "@/lib/sections";
 
 /**
  * Shared Epoch section heading: mono eyebrow + display title + note.
- * The epoch number is mode-aware: Discriminator drops the Playground,
- * so sections after it renumber (Research 04 → 03, Contact 08 → 07).
+ * The epoch number is mode-aware: mode-only sections (Playground /
+ * How I Think) renumber the rest (Research 04 → 03, Contact 06 both).
  * Pass `sectionId` and the number is derived from lib/sections.ts.
  */
 export default function SectionHeading({

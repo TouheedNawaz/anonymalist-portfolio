@@ -77,10 +77,10 @@ export default function CommandPalette() {
         run: () => scrollToId("research"),
       },
       {
-        name: "/lab",
-        description: `Epoch ${epoch("lab")} — Creative Lab`,
-        keywords: "creative animated shorts video",
-        run: () => scrollToId("lab"),
+        name: "/stack",
+        description: `Epoch ${epoch("skills")} — Tech Stack`,
+        keywords: "skills tools tech stack languages",
+        run: () => scrollToId("skills"),
       },
       {
         name: "/contact",

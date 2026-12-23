@@ -1,7 +1,12 @@
+"use client";
+
 import SectionHeading from "@/components/sections/SectionHeading";
+import { useModeStore } from "@/lib/mode-store";
 
 /**
- * Epoch 05 — How I Think (Epoch 04 in Discriminator).
+ * Epoch 04 — How I Think (Discriminator only; Touheed removed it
+ * from Generator 2026-12-23). Unmounts in Generator; the
+ * `only-discriminator` class hides it pre-hydration there.
  * Touheed's own framing: problem solver, good thinker, builds cool
  * things with code to solve real-world problems. The generator /
  * discriminator loop as a working method. No invented metrics.
@@ -21,7 +26,7 @@ const STEPS = [
   {
     n: "03",
     title: "Generate — build it",
-    body: "The generator side: imagine the solution and build it. Models, systems, animated shorts — cool things with code, shipped, not just described.",
+    body: "The generator side: imagine the solution and build it. Models, systems, tools — cool things with code, shipped, not just described.",
   },
   {
     n: "04",
@@ -36,8 +41,16 @@ const STEPS = [
 ];
 
 export default function HowIThink() {
+  const mode = useModeStore((s) => s.mode);
+  const hydrated = useModeStore((s) => s.hydrated);
+  if (hydrated && mode === "generator") return null;
+
   return (
-    <section id="thinking" aria-labelledby="thinking-heading" className="border-t border-line">
+    <section
+      id="thinking"
+      aria-labelledby="thinking-heading"
+      className="only-discriminator border-t border-line"
+    >
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <SectionHeading
           id="thinking-heading"

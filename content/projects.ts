@@ -49,13 +49,6 @@ const projectSchema = z.object({
 
 export type Project = z.infer<typeof projectSchema>;
 
-const PLACEHOLDER = {
-  contribution: "Placeholder — Touheed to confirm his exact contribution.",
-  architecture: [] as string[],
-  stack: [] as string[],
-  links: {},
-};
-
 const rawProjects: Project[] = [
   {
     slug: "gan-mnist",
@@ -102,24 +95,6 @@ const rawProjects: Project[] = [
     featured: true,
     links: {},
     stack: ["PyTorch"],
-  },
-  {
-    slug: "animated-shorts",
-    title: "Animated Shorts",
-    category: "creative",
-    status: "in-progress",
-    context: "Creative work · vertical shorts",
-    oneLiner:
-      "Vertical animated shorts — flat-paint characters in lit 3D worlds, built with code.",
-    problem:
-      "How do you make short-form animation that looks hand-crafted but is " +
-      "produced like software — reusable, programmable, repeatable?",
-    approach:
-      "A code-driven animation pipeline with a locked visual style, so each " +
-      "short is directed and rendered programmatically rather than drawn frame by frame.",
-    result: undefined,
-    featured: true,
-    ...PLACEHOLDER,
   },
   // Small Projects: planned, unnamed on purpose. No invented project names —
   // these become real entries when Touheed picks what to build.

@@ -5,12 +5,17 @@ import type { Mode } from "@/lib/mode-store";
  * Header nav, the epoch rail and the command palette all read from here,
  * so adding/renaming a section updates every navigation surface at once.
  *
- * Generator runs Epoch 00-08 including the Playground arcade.
- * Discriminator is the recruiter proof path: no Playground (recruiters
- * won't play), and the remaining sections renumber sequentially with
- * no gap - Hero 00, Identity 01, Experiments 02, Research 03,
- * How I Think 04, Creative Lab 05, Tech Stack 06, Contact 07.
- * Anchor ids never change, so deep links keep working in both modes.
+ * Generator: Hero 00, Identity 01, Experiments 02, Playground 03,
+ * Research 04, Tech Stack 05, Contact 06.
+ * Discriminator (recruiter proof path): Hero 00, Identity 01,
+ * Experiments 02, Research 03, How I Think 04, Tech Stack 05,
+ * Contact 06 — no Playground (recruiters won't play), and How I
+ * Think lives only here (removed from Generator 2026-12-23).
+ * Creative Lab / animated shorts were removed everywhere
+ * (2026-12-23): the videos are AI-made from his prompts, so they
+ * are not presented as his creative work.
+ * Anchor ids never change; hashes for absent sections redirect
+ * (components/sections/HashRedirects.tsx).
  */
 
 export interface EpochSection {
@@ -28,6 +33,8 @@ export interface EpochSection {
   inNav?: boolean;
   /** Generator-only section: absent entirely in Discriminator mode. */
   generatorOnly?: boolean;
+  /** Discriminator-only section: absent entirely in Generator mode. */
+  discriminatorOnly?: boolean;
 }
 
 export const EPOCH_SECTIONS: EpochSection[] = [
@@ -72,29 +79,22 @@ export const EPOCH_SECTIONS: EpochSection[] = [
   },
   {
     id: "thinking",
-    epoch: "05",
+    epoch: "04",
     label: "How I Think",
     heading: "How I Think",
     note: "Generate, discriminate, repeat — the working method.",
-  },
-  {
-    id: "lab",
-    epoch: "06",
-    label: "Lab",
-    heading: "Creative Lab",
-    note: "Animated shorts and creative experiments.",
-    inNav: true,
+    discriminatorOnly: true,
   },
   {
     id: "skills",
-    epoch: "07",
+    epoch: "05",
     label: "Skills",
     heading: "Tech Stack",
-    note: "Tech stack with receipts, not percentage bars.",
+    note: "Tech stack, grouped for a fast scan — no percentage bars.",
   },
   {
     id: "contact",
-    epoch: "08",
+    epoch: "06",
     label: "Contact",
     heading: "Contact",
     note: "ASCII portrait and contact channels.",
@@ -106,11 +106,11 @@ export const NAV_SECTIONS = EPOCH_SECTIONS.filter((s) => s.inNav);
 
 /**
  * Sections visible in a mode, renumbered sequentially from 00 so
- * Discriminator has no missing Epoch 03 where the Playground was.
+ * neither mode has a gap where a mode-only section was removed.
  */
 export function sectionsForMode(mode: Mode): EpochSection[] {
-  return EPOCH_SECTIONS.filter(
-    (s) => mode === "generator" || !s.generatorOnly,
+  return EPOCH_SECTIONS.filter((s) =>
+    mode === "generator" ? !s.discriminatorOnly : !s.generatorOnly,
   ).map((s, i) => ({ ...s, epoch: String(i).padStart(2, "0") }));
 }
 

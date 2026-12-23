@@ -130,6 +130,9 @@ body {
 [data-mode="discriminator"] .only-discriminator {
   display: inline-block;
 }
+[data-mode="discriminator"] section.only-discriminator {
+  display: block;
+}
 /* Generator-only (e.g. the Playground arcade): hidden from first
    paint in Discriminator; React also unmounts it after hydration. */
 [data-mode="discriminator"] .only-generator {

@@ -71,8 +71,8 @@ export default function Hero() {
               </p>
               <p className="mt-3 max-w-xl text-body text-muted">
                 A problem solver and good thinker who loves building cool things with code
-                to solve real-world problems — from GANs that generate images to animated
-                shorts that tell stories.
+                to solve real-world problems — from GANs that generate images to systems
+                that detect them.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -143,7 +143,6 @@ export default function Hero() {
 /** Proof-first hero: same facts, zero play. Anchors only — no dead links. */
 function DiscriminatorHero() {
   const realWorld = PROJECTS.filter((p) => p.category === "real-world").length;
-  const creative = PROJECTS.filter((p) => p.category === "creative").length;
 
   const proof: [string, string, string][] = [
     [
@@ -162,9 +161,9 @@ function DiscriminatorHero() {
       "#identity",
     ],
     [
-      "Creative",
-      `${creative} animated-shorts practice — Epoch ${epochForSection("lab", "discriminator")}`,
-      "#lab",
+      "Tech stack",
+      `Python · PyTorch · LangGraph · system design · cybersecurity (Epoch ${epochForSection("skills", "discriminator")})`,
+      "#skills",
     ],
     [
       "Contact",
@@ -194,8 +193,8 @@ function DiscriminatorHero() {
 
       <p className="mt-6 max-w-2xl text-body text-muted">
         Problem solver who builds cool things with code to solve real-world problems. The
-        60-second version: published research, final-year GAN systems, and a creative
-        practice — evidence below, no noise.
+        60-second version: published research, final-year GAN systems, and the stack
+        behind them — evidence below, no noise.
       </p>
 
       <ul className="mt-8 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2">

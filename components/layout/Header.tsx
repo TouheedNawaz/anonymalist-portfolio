@@ -16,7 +16,7 @@ export default function Header() {
   const openPalette = usePaletteStore((s) => s.setOpen);
   const mode = useModeStore((s) => s.mode);
   const hydrated = useModeStore((s) => s.hydrated);
-  // Discriminator has no Playground and renumbers the rest (00-07).
+  // Mode-only sections (Playground / How I Think) renumber per mode.
   const navSections = navSectionsForMode(hydrated ? mode : "generator");
 
   // Close the mobile menu on Escape and when the viewport grows to desktop.
@@ -59,7 +59,7 @@ export default function Header() {
             <a
               key={section.id}
               href={`#${section.id}`}
-              className={`px-3 py-2 font-mono text-label tracking-widest text-muted uppercase transition-colors hover:text-accent ${section.generatorOnly ? "only-generator" : ""}`}
+              className={`px-3 py-2 font-mono text-label tracking-widest text-muted uppercase transition-colors hover:text-accent ${section.generatorOnly ? "only-generator" : ""} ${section.discriminatorOnly ? "only-discriminator" : ""}`}
             >
               <span className="mr-1 text-accent/70">{section.epoch}</span>
               {section.label}
@@ -117,7 +117,13 @@ export default function Header() {
               {navSections.map((section) => (
                 <li
                   key={section.id}
-                  className={section.generatorOnly ? "only-generator" : undefined}
+                  className={
+                    section.generatorOnly
+                      ? "only-generator"
+                      : section.discriminatorOnly
+                        ? "only-discriminator"
+                        : undefined
+                  }
                 >
                   <a
                     href={`#${section.id}`}

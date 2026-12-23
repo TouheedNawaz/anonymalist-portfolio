@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PORTRAIT_SRC } from "@/content/portrait";
 
 /**
- * Epoch 08 portrait — Generator mode.
+ * Epoch 06 portrait — Generator mode.
  * Coloured ASCII sampled from Touheed's approved portrait; the clear
  * image forms in a soft circle around the cursor / finger. Click or
  * keyboard-focus + Enter reveals the full portrait. No looping
@@ -137,7 +137,7 @@ export default function AsciiPortrait() {
         </span>
       </button>
       <figcaption className="mt-2 font-mono text-label tracking-[0.2em] text-muted uppercase">
-        Fig. 08 — Sample 08 / Touheed, decoded
+        Fig. 06 — Sample 06 / Touheed, decoded
       </figcaption>
     </figure>
   );

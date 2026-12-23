@@ -1,5 +1,5 @@
 /**
- * Touheed's approved Epoch 08 portrait (waist-up, black specs, black
+ * Touheed's approved Epoch 06 portrait (waist-up, black specs, black
  * AnonyMalist hoodie, green boundary noise removed — approved
  * 2026-12-22), resized to 720x768 WebP (~23 KB).
  *

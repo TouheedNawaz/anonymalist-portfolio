@@ -119,6 +119,12 @@ export default function Experiments() {
               : "mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
           }
         >
+          {visible.length === 0 ? (
+            <p className="border border-dashed border-line p-6 text-muted sm:col-span-2 xl:col-span-3">
+              Nothing here yet — creative experiments will land in this tab as
+              Touheed builds them. No placeholders pretending to be work.
+            </p>
+          ) : null}
           {visible.map((project) =>
             mode === "discriminator" ? (
               <EvidenceRow

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   description:
     "Portfolio of Md. Touheed Nawaz (AnonyMalist), developer and AI engineer. " +
-    "GAN research, real-world systems and animated shorts — presented as a " +
+    "GAN research, real-world systems and a playable arcade — presented as a " +
     "training run with Generator and Discriminator modes.",
   keywords: [
     "Md. Touheed Nawaz",
