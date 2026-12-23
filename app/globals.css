@@ -18,6 +18,13 @@
   --recruiter: #ff5a26; /* Discriminator orange, used for recruiter cues in Generator */
   --line: rgb(242 239 230 / 0.14);
   --grid-line: rgb(242 239 230 / 0.055);
+  /* Epoch 03 arcade accents — a little different per game, same lab. */
+  --game-scale: #57c7e3; /* infra cyan blueprint */
+  --game-scale-ink: #10110e;
+  --game-agent: #b79cff; /* violet agent graph */
+  --game-agent-ink: #10110e;
+  --game-packet: #ffb454; /* amber terminal security */
+  --game-packet-ink: #10110e;
   color-scheme: dark;
 }
 
@@ -31,6 +38,13 @@
   --recruiter: #ff5a26;
   --line: rgb(16 17 14 / 0.18);
   --grid-line: rgb(16 17 14 / 0.07);
+  /* Arcade accents darkened for paper-mode contrast. */
+  --game-scale: #0e6e8c;
+  --game-scale-ink: #f2efe6;
+  --game-agent: #5b3ea8;
+  --game-agent-ink: #f2efe6;
+  --game-packet: #9a5b00;
+  --game-packet-ink: #f2efe6;
   color-scheme: light;
 }
 

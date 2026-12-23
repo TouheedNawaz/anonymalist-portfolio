@@ -1,55 +1,84 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import SampleGrid from "@/components/interactive/SampleGrid";
+import { useEffect, useRef, useState } from "react";
 import SectionHeading from "@/components/sections/SectionHeading";
+import ScaleOrCrash from "@/components/interactive/arcade/ScaleOrCrash";
+import AgentMaze from "@/components/interactive/arcade/AgentMaze";
+import PacketDefender from "@/components/interactive/arcade/PacketDefender";
 
 /**
- * Epoch 03 — GAN Playground.
- * Illustrative simulation of a training run: drag the epoch slider and
- * noise tiles (MNIST digits + CelebA faces) resolve while the loss
- * curves settle. Clearly labelled simulated — these are NOT Touheed's
- * real training metrics; his real samples/metrics slot in later.
+ * Epoch 03 — Playground arcade.
+ * Three educational games side by side; pick one and it expands
+ * big inside the section. Each game has its own accent identity
+ * (a little different, same lab): Scale = infra cyan blueprint,
+ * Agent = violet graph, Packet = amber terminal security.
+ * Accents are mode-aware CSS vars in globals.css.
  */
 
-const W = 520;
-const H = 240;
-const PAD = { l: 38, r: 12, t: 14, b: 30 };
+type GameId = "scale" | "agent" | "packet";
 
-/** Deterministic illustrative loss curves (seeded wiggle, no randomness). */
-function lossAt(kind: "g" | "d", epoch: number): number {
-  const t = epoch / 100;
-  const wiggle = Math.sin(epoch * 1.7 + (kind === "g" ? 0 : 2.1)) * 0.05 * (1 - t * 0.7);
-  if (kind === "g") return 2.3 * Math.exp(-2.6 * t) + 0.72 + wiggle;
-  return 0.28 + 0.45 * (1 - Math.exp(-3 * t)) + wiggle * 0.7;
-}
-
-function points(kind: "g" | "d"): string {
-  const pts: string[] = [];
-  for (let e = 0; e <= 100; e += 2) {
-    const x = PAD.l + (e / 100) * (W - PAD.l - PAD.r);
-    const y = PAD.t + (1 - lossAt(kind, e) / 3.2) * (H - PAD.t - PAD.b);
-    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-  }
-  return pts.join(" ");
-}
-
-function statusFor(epoch: number): string {
-  if (epoch < 15) return "Pure noise — generator guessing";
-  if (epoch < 40) return "Shapes emerging — discriminator still winning";
-  if (epoch < 70) return "Samples recognisable — adversarial balance forming";
-  if (epoch < 92) return "Near equilibrium — hard to tell real from generated";
-  return "Converged (illustrative) — samples hold up";
-}
+const GAMES: {
+  id: GameId;
+  title: string;
+  tag: string;
+  desc: string;
+  teaches: string;
+  meta: string;
+  accentVar: string;
+  inkVar: string;
+}[] = [
+  {
+    id: "scale",
+    title: "Scale or Crash",
+    tag: "System design",
+    desc: "Your app goes viral. Survive four traffic waves up to 1M users on a 100-credit budget — buy load balancers, cache, replicas, queues and a CDN before each launch.",
+    teaches: "Teaches bottlenecks, caching, queues and scaling under a budget.",
+    meta: "4 waves · ~2 min",
+    accentVar: "var(--game-scale)",
+    inkVar: "var(--game-scale-ink)",
+  },
+  {
+    id: "agent",
+    title: "Agent Maze",
+    tag: "LangGraph agents",
+    desc: "Wire an AI agent's graph in the right order or watch it loop, hallucinate and burn tokens. Three rounds: Easy, Medium with decoys, Hard with a tool that errors mid-run.",
+    teaches: "Teaches agent graphs, verification and failure paths.",
+    meta: "3 rounds · Easy → Hard",
+    accentVar: "var(--game-agent)",
+    inkVar: "var(--game-agent-ink)",
+  },
+  {
+    id: "packet",
+    title: "Packet Defender",
+    tag: "Cybersecurity",
+    desc: "Ten packets hit your network. Allow the real users, block phishing, scans, brute force and injection — false positives cost trust, misses cost health.",
+    teaches: "Teaches threat judgement: security vs usability.",
+    meta: "10 packets · ~1 min",
+    accentVar: "var(--game-packet)",
+    inkVar: "var(--game-packet-ink)",
+  },
+];
 
 export default function Playground() {
-  const [epoch, setEpoch] = useState(45);
-  const clarity = Math.min(96, Math.round(4 + epoch * 0.92));
-  const gPts = useMemo(() => points("g"), []);
-  const dPts = useMemo(() => points("d"), []);
-  const mx = PAD.l + (epoch / 100) * (W - PAD.l - PAD.r);
-  const gy = PAD.t + (1 - lossAt("g", epoch) / 3.2) * (H - PAD.t - PAD.b);
-  const dy = PAD.t + (1 - lossAt("d", epoch) / 3.2) * (H - PAD.t - PAD.b);
+  const [open, setOpen] = useState<GameId | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const cardBtnRefs = useRef<Partial<Record<GameId, HTMLButtonElement | null>>>({});
+
+  const active = GAMES.find((g) => g.id === open) ?? null;
+
+  useEffect(() => {
+    if (!open) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panelRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    headingRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  function close() {
+    const prev = open;
+    setOpen(null);
+    if (prev) requestAnimationFrame(() => cardBtnRefs.current[prev]?.focus());
+  }
 
   return (
     <section id="playground" aria-labelledby="playground-heading" className="border-t border-line">
@@ -57,114 +86,95 @@ export default function Playground() {
         <SectionHeading
           id="playground-heading"
           epoch="03"
-          label="GAN Playground"
+          label="Playground — Arcade"
           heading={
             <>
-              Watch noise learn to be{" "}
-              <em className="font-serif font-normal text-accent italic">real.</em>
+              Don&apos;t just read.{" "}
+              <em className="font-serif font-normal text-accent italic">Play.</em>
             </>
           }
-          note="The same adversarial idea behind the MNIST and CelebA experiments — drag the epoch slider and watch the samples resolve as the losses settle."
+          note="Three small games, three sides of Touheed beyond the GAN work: system design, AI agents and cybersecurity. Pick one — it opens big right here."
         />
 
-        <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
-          {/* Samples + epoch slider */}
-          <div className="border border-line bg-surface/60">
-            <div className="flex items-center justify-between px-4 py-2.5 font-mono text-label tracking-[0.2em] uppercase">
-              <span>
-                <span aria-hidden className="mr-2 inline-block h-2 w-2 rounded-full bg-accent" />
-                Simulated samples — illustrative
-              </span>
-              <span className="text-muted">z ~ N(0, I)</span>
-            </div>
-            <SampleGrid clarity={clarity} />
-            <div className="flex items-center justify-between px-4 py-2 font-mono text-label tracking-[0.2em] text-muted uppercase">
-              <span>Noise</span>
-              <span aria-hidden>→</span>
-              <span className="text-accent">Samples</span>
-            </div>
-            <div className="border-t border-line px-4 py-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <label
-                  htmlFor="epoch-slider"
-                  className="font-mono text-label tracking-[0.2em] uppercase"
+        {!active ? (
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {GAMES.map((g) => (
+              <article
+                key={g.id}
+                className="flex flex-col border border-line bg-surface/60 p-5 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                style={{ borderTop: `4px solid ${g.accentVar}` }}
+              >
+                <p className="font-mono text-label tracking-[0.25em] uppercase" style={{ color: g.accentVar }}>
+                  {g.tag}
+                </p>
+                <h3 className="mt-2 font-display text-h3 font-semibold">{g.title}</h3>
+                <p className="mt-2 flex-1 text-body text-muted">{g.desc}</p>
+                <p className="mt-3 text-sm" style={{ color: g.accentVar }}>{g.teaches}</p>
+                <p className="mt-1 font-mono text-label tracking-[0.15em] text-muted uppercase">{g.meta}</p>
+                <button
+                  type="button"
+                  ref={(el) => { cardBtnRefs.current[g.id] = el; }}
+                  onClick={() => setOpen(g.id)}
+                  aria-expanded={false}
+                  className="mt-4 px-5 py-2.5 font-mono text-label font-bold tracking-[0.15em] uppercase"
+                  style={{ background: g.accentVar, color: g.inkVar }}
                 >
-                  Training epoch
-                </label>
-                <span className="font-mono text-sm text-accent">
-                  epoch {epoch} / 100 · clarity {clarity}%
-                </span>
+                  ▶ Play {g.title}
+                </button>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div
+            ref={panelRef}
+            className="mt-8 scroll-mt-24 border bg-surface/60 p-5 sm:p-7"
+            style={{ borderColor: active.accentVar, ["--game-accent" as string]: active.accentVar, ["--game-accent-ink" as string]: active.inkVar }}
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={close}
+                className="border border-line px-3.5 py-2 font-mono text-label tracking-[0.15em] uppercase"
+              >
+                ← Back to arcade
+              </button>
+              <div className="flex flex-wrap gap-2" aria-label="Switch game">
+                {GAMES.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setOpen(g.id)}
+                    aria-pressed={open === g.id}
+                    className="border px-3 py-2 font-mono text-label tracking-[0.12em] uppercase"
+                    style={open === g.id
+                      ? { borderColor: g.accentVar, color: g.accentVar }
+                      : { borderColor: "var(--line)", color: "var(--muted)" }}
+                  >
+                    {g.title}
+                  </button>
+                ))}
               </div>
-              <input
-                id="epoch-slider"
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={epoch}
-                onChange={(e) => setEpoch(Number(e.target.value))}
-                className="lab-slider w-full"
-                aria-describedby="epoch-status"
-              />
-              <p id="epoch-status" className="text-sm text-muted" aria-live="polite">
-                {statusFor(epoch)}
-              </p>
             </div>
-          </div>
 
-          {/* Loss chart */}
-          <div className="border border-line bg-surface/60">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 font-mono text-label tracking-[0.2em] uppercase">
-              <span>Loss curves — illustrative</span>
-              <span className="flex gap-4 text-muted">
-                <span>
-                  <span aria-hidden className="mr-1.5 inline-block h-0.5 w-4 bg-accent align-middle" />
-                  Generator {lossAt("g", epoch).toFixed(2)}
-                </span>
-                <span>
-                  <span aria-hidden className="mr-1.5 inline-block h-0.5 w-4 bg-recruiter align-middle" />
-                  Discriminator {lossAt("d", epoch).toFixed(2)}
-                </span>
-              </span>
-            </div>
-            <svg
-              viewBox={`0 0 ${W} ${H}`}
-              className="h-auto w-full"
-              role="img"
-              aria-label={`Illustrative GAN loss curves at epoch ${epoch}: generator loss ${lossAt("g", epoch).toFixed(2)}, discriminator loss ${lossAt("d", epoch).toFixed(2)}`}
-            >
-              {[0, 1, 2, 3].map((v) => {
-                const y = PAD.t + (1 - v / 3.2) * (H - PAD.t - PAD.b);
-                return (
-                  <g key={v}>
-                    <line x1={PAD.l} x2={W - PAD.r} y1={y} y2={y} stroke="var(--line)" strokeWidth="1" />
-                    <text x={PAD.l - 6} y={y + 3} textAnchor="end" fontSize="10" fill="var(--muted)" fontFamily="monospace">
-                      {v.toFixed(1)}
-                    </text>
-                  </g>
-                );
-              })}
-              {[0, 25, 50, 75, 100].map((e) => {
-                const x = PAD.l + (e / 100) * (W - PAD.l - PAD.r);
-                return (
-                  <text key={e} x={x} y={H - 10} textAnchor="middle" fontSize="10" fill="var(--muted)" fontFamily="monospace">
-                    {e}
-                  </text>
-                );
-              })}
-              <polyline points={dPts} fill="none" stroke="var(--recruiter)" strokeWidth="2" />
-              <polyline points={gPts} fill="none" stroke="var(--accent)" strokeWidth="2" />
-              <line x1={mx} x2={mx} y1={PAD.t} y2={H - PAD.b} stroke="var(--muted)" strokeDasharray="3 3" strokeWidth="1" />
-              <circle cx={mx} cy={gy} r="4.5" fill="var(--accent)" stroke="var(--bg)" strokeWidth="1.5" />
-              <circle cx={mx} cy={dy} r="4.5" fill="var(--recruiter)" stroke="var(--bg)" strokeWidth="1.5" />
-            </svg>
-            <p className="border-t border-line px-4 py-3 text-sm text-muted">
-              Simulated for illustration — not Touheed&apos;s real training logs. Real
-              samples and metrics from the PyTorch MNIST / CelebA runs will replace
-              this when he adds them.
+            <p className="mt-5 font-mono text-label tracking-[0.25em] uppercase" style={{ color: active.accentVar }}>
+              {active.tag} · {active.meta}
             </p>
+            <h3
+              ref={headingRef}
+              tabIndex={-1}
+              className="mt-1 font-display text-h2 leading-tight font-semibold tracking-tight outline-none"
+            >
+              {active.title}
+            </h3>
+            <p className="mt-2 max-w-3xl text-muted">{active.desc}</p>
+
+            <div className="mt-6">
+              {open === "scale" ? <ScaleOrCrash /> : null}
+              {open === "agent" ? <AgentMaze /> : null}
+              {open === "packet" ? <PacketDefender /> : null}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
