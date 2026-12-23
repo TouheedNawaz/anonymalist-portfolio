@@ -1,25 +1,31 @@
 import Hero from "@/components/sections/Hero";
 import Identity from "@/components/sections/Identity";
 import Experiments from "@/components/sections/Experiments";
-import SectionShell from "@/components/sections/SectionShell";
-import { EPOCH_SECTIONS } from "@/lib/sections";
+import Playground from "@/components/sections/Playground";
+import Research from "@/components/sections/Research";
+import HowIThink from "@/components/sections/HowIThink";
+import CreativeLab from "@/components/sections/CreativeLab";
+import TechStack from "@/components/sections/TechStack";
+import Contact from "@/components/sections/Contact";
 
 /**
- * Home: Epochs 00-02 are real sections; 03-08 remain honest shells
- * (real anchors, "building next") until their PRs land.
+ * Home: the full training run, Epoch 00 → 08.
+ * One source of truth (content/), two presentations
+ * (Generator ⇄ Discriminator). Placeholders stay labelled
+ * until Touheed adds his real info gradually.
  */
 export default function Home() {
-  const shells = EPOCH_SECTIONS.filter((s) =>
-    ["playground", "research", "thinking", "lab", "skills", "contact"].includes(s.id),
-  );
   return (
     <>
       <Hero />
       <Identity />
       <Experiments />
-      {shells.map((section) => (
-        <SectionShell key={section.id} section={section} />
-      ))}
+      <Playground />
+      <Research />
+      <HowIThink />
+      <CreativeLab />
+      <TechStack />
+      <Contact />
     </>
   );
 }

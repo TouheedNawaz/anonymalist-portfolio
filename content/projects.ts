@@ -75,6 +75,7 @@ const rawProjects: Project[] = [
     result: undefined,
     featured: true,
     ...PLACEHOLDER,
+    stack: ["PyTorch"],
   },
   {
     slug: "gan-celeba",
@@ -92,6 +93,7 @@ const rawProjects: Project[] = [
     result: undefined,
     featured: true,
     ...PLACEHOLDER,
+    stack: ["PyTorch"],
   },
   {
     slug: "animated-shorts",
