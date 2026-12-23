@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import EpochProgress from "@/components/layout/EpochProgress";
 import CommandPalette from "@/components/interactive/CommandPalette";
+import RecruiterPill from "@/components/mode/RecruiterPill";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
 
         <Footer />
+        <RecruiterPill />
         <CommandPalette />
       </body>
     </html>

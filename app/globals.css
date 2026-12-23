@@ -15,6 +15,7 @@
   --muted: #a8a496;
   --accent: #c8f169; /* signal lime */
   --accent-ink: #10110e;
+  --recruiter: #ff5a26; /* Discriminator orange, used for recruiter cues in Generator */
   --line: rgb(242 239 230 / 0.14);
   --grid-line: rgb(242 239 230 / 0.055);
   color-scheme: dark;
@@ -27,6 +28,7 @@
   --muted: #5c594e;
   --accent: #ff5a26; /* burnt orange */
   --accent-ink: #10110e;
+  --recruiter: #ff5a26;
   --line: rgb(16 17 14 / 0.18);
   --grid-line: rgb(16 17 14 / 0.07);
   color-scheme: light;
@@ -39,6 +41,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-recruiter: var(--recruiter);
   --color-line: var(--line);
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;

@@ -1,41 +1,34 @@
 "use client";
 
-import {
-  READOUTS,
-  type ClarityResult,
-  type TrainingControls as Controls,
-} from "@/lib/clarity";
+import type { ClarityResult, TrainingControls as Controls } from "@/lib/clarity";
 
 /**
- * The four GAN training controls + Sample Clarity meter (Epoch 00).
- * Illustrative model — see lib/clarity.ts. Native range inputs keep
- * keyboard/screen-reader support for free; readouts are mono lab labels.
+ * The four GAN training controls, stacked directly below the sample
+ * panel (prototype layout): label + explanation left, slider middle,
+ * value right. Illustrative model — see lib/clarity.ts. Native range
+ * inputs keep keyboard/screen-reader support for free.
  */
 
-const SLIDERS: {
-  key: keyof Controls;
-  label: string;
-  hint: string;
-}[] = [
+const SLIDERS: { key: keyof Controls; label: string; hint: string }[] = [
   {
     key: "gradientFlow",
     label: "Gradient flow",
-    hint: "Low = vanishing gradients, samples stay noise.",
+    hint: "How strongly the Discriminator's feedback reaches the Generator. Low = vanishing gradients.",
   },
   {
     key: "learningRate",
     label: "Learning rate",
-    hint: "Sweet spot converges — push too far and training destabilises.",
+    hint: "Step size. Too low undertrains; too high destabilises. Sweet spot ≈ 0.65.",
   },
   {
     key: "latentDimension",
     label: "Latent dimension (z)",
-    hint: "Larger latent vector, more detailed samples.",
+    hint: "Size of the noise vector. Low = blurry & simple, high = detailed samples.",
   },
   {
     key: "temperature",
     label: "Sampling temperature",
-    hint: "Low = clean and repetitive, high = diverse and noisy.",
+    hint: "Randomness at generation. Low = clean and repetitive, high = diverse and noisy.",
   },
 ];
 
@@ -51,13 +44,16 @@ export default function TrainingControls({
   status: ClarityResult["status"];
 }) {
   return (
-    <div className="border border-line bg-surface/60 p-4 sm:p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-mono text-label tracking-[0.3em] text-muted uppercase">
-          Training controls · illustrative
+    <div className="border border-line bg-surface/60 p-4 sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="font-mono text-label tracking-[0.3em] uppercase">
+          Training controls
+          <span className="ml-3 tracking-normal text-muted normal-case">
+            tune the run — watch noise become samples
+          </span>
         </p>
         <p className="font-mono text-sm" aria-live="polite">
-          Sample clarity <span className="font-semibold text-accent">{clarity}%</span>{" "}
+          <span className="font-semibold text-accent">{clarity}%</span>{" "}
           <span className="tracking-widest text-muted uppercase">{status}</span>
         </p>
       </div>
@@ -70,7 +66,7 @@ export default function TrainingControls({
         aria-valuemax={100}
         aria-valuenow={clarity}
         aria-valuetext={`${clarity} percent, ${status.toLowerCase()}`}
-        className="mt-3 h-2 w-full border border-line bg-bg"
+        className="mt-3 h-1.5 w-full border border-line bg-bg"
       >
         <div
           className="h-full bg-accent transition-[width] duration-150"
@@ -78,20 +74,26 @@ export default function TrainingControls({
         />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-2 divide-y divide-line/60">
         {SLIDERS.map(({ key, label, hint }) => (
-          <div key={key}>
-            <div className="flex items-baseline justify-between gap-2">
+          <div
+            key={key}
+            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_3rem]"
+          >
+            <div className="min-w-0">
               <label
                 htmlFor={`control-${key}`}
                 className="font-mono text-label tracking-widest uppercase"
               >
                 {label}
               </label>
-              <span className="font-mono text-sm text-accent">
-                {READOUTS[key](controls[key])}
-              </span>
+              <p id={`hint-${key}`} className="mt-0.5 text-sm text-muted">
+                {hint}
+              </p>
             </div>
+            <span className="text-right font-mono text-sm text-accent sm:order-3">
+              {controls[key].toFixed(2)}
+            </span>
             <input
               id={`control-${key}`}
               type="range"
@@ -101,11 +103,8 @@ export default function TrainingControls({
               value={controls[key]}
               aria-describedby={`hint-${key}`}
               onChange={(e) => onChange({ ...controls, [key]: Number(e.target.value) })}
-              className="lab-slider mt-2 w-full"
+              className="lab-slider col-span-2 w-full sm:order-2 sm:col-span-1"
             />
-            <p id={`hint-${key}`} className="mt-1 text-sm text-muted">
-              {hint}
-            </p>
           </div>
         ))}
       </div>

@@ -84,7 +84,7 @@ export default function Header() {
 
           {/* Mode toggle: desktop inline, mobile inside the menu */}
           <div className="hidden md:block">
-            <ModeToggle />
+            <ModeToggle recruiterTag />
           </div>
 
           {/* Mobile menu button */}
