@@ -80,7 +80,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: modeInitScript }} />
       </head>
-      <body className="flex min-h-full flex-col bg-bg text-ink">
+      {/*
+        suppressHydrationWarning: browser extensions (e.g. Grammarly) inject
+        attributes like data-gr-ext-installed into <body> before React
+        hydrates, which otherwise logs a hydration mismatch in dev. This
+        only suppresses attribute diffs on <body> itself, not children.
+      */}
+      <body suppressHydrationWarning className="flex min-h-full flex-col bg-bg text-ink">
         {/* Skip link: first tab stop, visible on focus. */}
         <a
           href="#content"
