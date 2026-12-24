@@ -77,12 +77,14 @@ export default function Hero() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
+                  data-magnetic
                   href="#experiments"
                   className="inline-flex min-h-12 items-center bg-accent px-6 py-3 font-mono text-sm font-semibold tracking-widest text-accent-ink uppercase transition-transform hover:-translate-y-0.5"
                 >
                   Explore experiments →
                 </a>
                 <a
+                  data-magnetic
                   href="#research"
                   className="inline-flex min-h-12 items-center border border-ink/40 px-6 py-3 font-mono text-sm tracking-widest uppercase transition-colors hover:border-accent hover:text-accent"
                 >

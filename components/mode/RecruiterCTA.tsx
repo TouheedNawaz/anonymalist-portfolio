@@ -33,6 +33,7 @@ export default function RecruiterCTA() {
   return (
     <button
       type="button"
+      data-magnetic
       onClick={() => setMode("discriminator")}
       className="group block w-full border border-recruiter bg-recruiter/10 px-5 py-4 text-left shadow-[0_0_24px_rgb(255_90_38/0.35)] transition-shadow hover:shadow-[0_0_36px_rgb(255_90_38/0.55)]"
     >
