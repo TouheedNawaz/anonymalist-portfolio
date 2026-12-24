@@ -5,6 +5,9 @@ import Footer from "@/components/layout/Footer";
 import EpochProgress from "@/components/layout/EpochProgress";
 import CommandPalette from "@/components/interactive/CommandPalette";
 import RecruiterPill from "@/components/mode/RecruiterPill";
+import ModeMorph from "@/components/mode/ModeMorph";
+import BootSequence from "@/components/interactive/BootSequence";
+import MagneticTrail from "@/components/interactive/MagneticTrail";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -67,7 +70,7 @@ export const metadata: Metadata = {
  * flash; the Zustand store then hydrates from this attribute.
  * Keep the storage key in sync with lib/mode-store.ts.
  */
-const modeInitScript = `(function(){try{var m=new URLSearchParams(location.search).get("mode");if(m!=="generator"&&m!=="discriminator"){m=localStorage.getItem("latent-space-mode");}if(m!=="generator"&&m!=="discriminator"){m="generator";}document.documentElement.dataset.mode=m;}catch(e){document.documentElement.dataset.mode="generator";}})();`;
+const modeInitScript = `(function(){try{var m=new URLSearchParams(location.search).get("mode");if(m!=="generator"&&m!=="discriminator"){m=localStorage.getItem("latent-space-mode");}if(m!=="generator"&&m!=="discriminator"){m="generator";}document.documentElement.dataset.mode=m;if(m==="generator"&&!sessionStorage.getItem("latent-space-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.boot="show";}}catch(e){document.documentElement.dataset.mode="generator";}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -99,6 +102,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <RecruiterPill />
         <CommandPalette />
+        <ModeMorph />
+        <MagneticTrail />
+        <BootSequence />
       </body>
     </html>
   );

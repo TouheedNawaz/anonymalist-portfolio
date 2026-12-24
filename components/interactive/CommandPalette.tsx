@@ -98,13 +98,13 @@ export default function CommandPalette() {
         name: "/generator",
         description: "Switch to Generator mode (creative)",
         keywords: "mode creative lime",
-        run: () => setMode("generator"),
+        run: () => setMode("generator", { instant: true }),
       },
       {
         name: "/discriminator",
         description: "Switch to Discriminator mode (recruiter proof)",
         keywords: "mode recruiter proof verify orange",
-        run: () => setMode("discriminator"),
+        run: () => setMode("discriminator", { instant: true }),
       },
       {
         name: "/top",
@@ -319,7 +319,10 @@ export default function CommandPalette() {
         ) : (
           <p className="px-4 py-6 font-mono text-sm text-muted">
             No command matches “{query}” — try{" "}
-            {mode === "generator" ? "/projects, /gan, /paper" : "/projects, /paper, /contact"}.
+            {mode === "generator"
+              ? "/projects, /gan, /paper"
+              : "/projects, /paper, /contact"}
+            .
           </p>
         )}
 

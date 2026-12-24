@@ -184,3 +184,24 @@ body {
     color: #10110e;
   }
 }
+
+/* Boot overlay: only revealed when the pre-paint script stamps
+   html[data-boot="show"] (Generator, first load this session,
+   motion allowed). Otherwise it never paints. */
+.boot-overlay {
+  display: none;
+}
+html[data-boot="show"] .boot-overlay {
+  display: flex;
+}
+
+/* Boot lines type in via CSS so they show before hydration. */
+.boot-line {
+  opacity: 0;
+  animation: boot-line 0.01s linear forwards;
+}
+@keyframes boot-line {
+  to {
+    opacity: 1;
+  }
+}

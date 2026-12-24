@@ -11,7 +11,9 @@ import { useEffect, useRef } from "react";
  * in the panel header). Each tile's effective clarity is offset by
  * column, so the left stays noisy while the right resolves — the
  * NOISE → SAMPLES gradient. Training controls move the whole
- * gradient live. Redraws only on clarity/mode change; no loop.
+ * gradient live. Tiles drift at different depths with the cursor
+ * (parallax, animation pick #3); touch gets a gentle auto-drift.
+ * Reduced-motion: static panel, clarity still live.
  */
 
 const DIGITS: Record<string, string[]> = {
@@ -70,6 +72,13 @@ export default function SampleGrid({ clarity }: { clarity: number }) {
     if (!ctx) return;
 
     let raf = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let visible = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const draw = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -90,13 +99,17 @@ export default function SampleGrid({ clarity }: { clarity: number }) {
         const c = clarityRef.current / 100;
 
         ctx.clearRect(0, 0, width, height);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#0b0c09";
+        ctx.fillRect(0, 0, width, height);
 
         for (let t = 0; t < TILES.length; t++) {
           const col = t % COLS;
           const row = Math.floor(t / COLS);
-          const ox = col * (tileW + gap);
-          const oy = row * (tileH + gap);
           const tile = TILES[t];
+          const depth = tile.kind === "face" ? 11 : 4 + col * 1.6;
+          const ox = col * (tileW + gap) + curX * depth;
+          const oy = row * (tileH + gap) + curY * depth * 0.7;
 
           const local = clamp01(c + (col / (COLS - 1) - 0.5) * 0.55);
           const truthAlpha = clamp01((local - 0.15) / 0.7);
@@ -179,6 +192,35 @@ export default function SampleGrid({ clarity }: { clarity: number }) {
       });
     };
 
+    const onPointer = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    };
+    const onLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+    let loop = 0;
+    const tick = (now: number) => {
+      if (coarse && visible) {
+        targetX = Math.sin(now / 2600) * 0.55;
+        targetY = Math.cos(now / 3400) * 0.4;
+      }
+      curX += (targetX - curX) * 0.06;
+      curY += (targetY - curY) * 0.06;
+      if (visible) draw();
+      loop = requestAnimationFrame(tick);
+    };
+    if (!reduced) {
+      if (!coarse) {
+        canvas.addEventListener("pointermove", onPointer);
+        canvas.addEventListener("pointerleave", onLeave);
+      }
+      loop = requestAnimationFrame(tick);
+    }
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    io.observe(canvas);
     draw();
     const resize = new ResizeObserver(draw);
     resize.observe(canvas);
@@ -189,6 +231,10 @@ export default function SampleGrid({ clarity }: { clarity: number }) {
     });
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(loop);
+      canvas.removeEventListener("pointermove", onPointer);
+      canvas.removeEventListener("pointerleave", onLeave);
+      io.disconnect();
       resize.disconnect();
       modeWatch.disconnect();
     };

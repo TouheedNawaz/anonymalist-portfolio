@@ -8,7 +8,9 @@ import { PORTRAIT_SRC } from "@/content/portrait";
  * Coloured ASCII sampled from Touheed's approved portrait; the clear
  * image forms in a soft circle around the cursor / finger. Click or
  * keyboard-focus + Enter reveals the full portrait. No looping
- * scanline (Touheed explicitly disliked it).
+ * scanline (Touheed explicitly disliked it). Idle breathing
+ * (animation pick #7): a few glyphs shimmer/reshuffle each tick,
+ * pausing offscreen; reduced-motion stays static.
  */
 
 const RAMP = " .:-=+*#%@";
@@ -26,6 +28,9 @@ export default function AsciiPortrait() {
     if (!ctx) return;
     const img = new Image();
     let raf = 0;
+    let phase = 0;
+    let visible = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const draw = () => {
       cancelAnimationFrame(raf);
@@ -65,7 +70,11 @@ export default function AsciiPortrait() {
             const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
             // Gamma-lift so the black hoodie/specs read against charcoal.
             const lifted = Math.pow(lum, 0.34);
-            const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lifted * RAMP.length))];
+            let idx = Math.min(RAMP.length - 1, Math.floor(lifted * RAMP.length));
+            if (phase > 0 && idx > 1 && (x * 31 + y * 17 + phase * 13) % 23 === 0) {
+              idx = Math.max(1, Math.min(RAMP.length - 1, idx + (phase % 2 ? 1 : -1)));
+            }
+            const ch = RAMP[idx];
             if (ch === " ") continue;
             const boost = 1.9 + lifted * 1.9;
             ctx.fillStyle = `rgb(${Math.min(255, r * boost + 52)},${Math.min(255, g * boost + 52)},${Math.min(255, b * boost + 46)})`;
@@ -79,8 +88,19 @@ export default function AsciiPortrait() {
     img.src = PORTRAIT_SRC;
     const resize = new ResizeObserver(draw);
     resize.observe(canvas);
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    io.observe(canvas);
+    const timer = reduced
+      ? 0
+      : window.setInterval(() => {
+          if (!visible || document.hidden) return;
+          phase++;
+          draw();
+        }, 160);
     return () => {
       cancelAnimationFrame(raf);
+      if (timer) clearInterval(timer);
+      io.disconnect();
       resize.disconnect();
     };
   }, []);

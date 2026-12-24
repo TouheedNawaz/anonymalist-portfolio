@@ -56,7 +56,7 @@ export default function ModeToggle({
               key={option.value}
               type="button"
               aria-pressed={active}
-              onClick={() => setMode(option.value)}
+              onClick={(e) => setMode(option.value, { instant: e.detail === 0 })}
               className={`px-3 py-1.5 font-mono text-label tracking-widest uppercase transition-colors sm:px-4 ${
                 active
                   ? "bg-accent font-semibold text-accent-ink"
